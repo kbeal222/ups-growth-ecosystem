@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intelligent UPS: Customer Growth Ecosystem (editable)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#351C15; --surface:#432A21; --surface2:#573A2D; --fg:#FBF3E6; --muted:#D2BEA9; --line:rgba(255,236,205,.18);
+  --ink:#FBF3E6; --on-ink:#351C15;
+  --gold:#FFB500; --know:#86DCCB; --grow:#FFB500; --scale:#F59E73;
+  --font-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto}
+.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.rail{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.rail .wrap{display:flex;align-items:center;gap:20px;padding:10px max(16px,env(safe-area-inset-left,0px))}
+.rail b{font-family:var(--font-display);white-space:nowrap}
+.rail nav{display:flex;gap:4px;overflow-x:auto;min-width:0;scrollbar-width:none}
+.rail a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.rail a:hover{color:var(--fg);background:var(--surface2)}
+.logos{display:flex;align-items:center;gap:22px;margin-left:auto;flex:none}
+.logos .chip-logo{display:flex;align-items:center;height:34px;color:var(--fg);font-family:var(--font-display);font-weight:700;font-size:15px}
+.logos .ups{background:var(--gold);color:var(--bg);font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:.02em;padding:0 12px;border-radius:6px;height:30px}
+.logos img{display:block;height:var(--h,34px);width:auto}
+@media (max-width:640px){.rail b{display:none}.logos{gap:14px}.logos .chip-logo{height:26px;font-size:13px}.logos img{height:calc(var(--h,34px)*.75)}}
+.hero{padding-block:56px 40px;display:grid;gap:28px}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);max-width:17ch}
+.hero .lede{font-size:1.2rem;max-width:58ch;color:var(--muted)}
+.ask{background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:24px 26px;max-width:760px}
+.ask .mono{color:var(--gold);display:block;margin-bottom:10px}
+.ask p{font-family:var(--font-display);font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.3}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.flow .step{flex:1 1 200px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;border-top:4px solid var(--c)}
+.flow .step .mono{color:var(--c)}
+.flow .step p{font-size:14px;margin-top:4px}
+.flow .arrow{align-self:center;color:var(--muted);font-size:20px}
+.flow .result{flex:1 1 200px;background:var(--surface2);border-radius:8px;padding:14px 16px}
+.K{--c:var(--know)} .G{--c:var(--grow)} .S{--c:var(--scale)}
+section.ch{padding-block:56px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chead{display:grid;gap:10px;margin-bottom:28px;max-width:70ch}
+.chead .mono{color:var(--muted)}
+.chead h2{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+.chead p{color:var(--muted);font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:24px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat strong{display:block;font-family:var(--font-display);font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--gold)}
+.stat span{font-size:13px;color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+@media (max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:6px;align-content:start}
+.opt{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.opt:hover{border-color:var(--muted)}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.opt .n{font-family:var(--font-mono);font-size:12px;opacity:.65;padding-top:3px}
+.opt span.t{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;min-width:0;display:grid;gap:14px;align-content:start}
+.panel h3{font-size:1.5rem}
+.kv{display:grid;gap:4px}
+.kv .mono{color:var(--muted)}
+.kv.quote p{font-family:var(--font-display);font-size:1.15rem;line-height:1.3;border-left:3px solid var(--gold);padding-left:12px}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--surface2);color:var(--fg);margin:0 6px 6px 0}
+.partners{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:16px}
+.partner{text-align:left;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--line));border-radius:8px;padding:14px;display:grid;gap:2px}
+.partner b{font-family:var(--font-display);font-size:1.05rem}
+.partner span{font-size:12px;color:var(--muted)}
+.partner[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.partner[aria-pressed="true"] span{color:inherit;opacity:.75}
+.callout{margin:0 0 24px;padding:16px 20px;border-left:4px solid var(--gold);background:var(--surface2);border-radius:0 8px 8px 0;font-size:1rem;max-width:80ch}
+.personas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.pbtn{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px}
+.pbtn[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.signals{margin-bottom:18px;min-height:2em}
+.stepper{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+@media (max-width:760px){.stepper{grid-template-columns:repeat(6,minmax(104px,1fr));overflow-x:auto}}
+.stg{background:var(--surface);border:1px solid var(--line);border-bottom:4px solid var(--line);border-radius:8px 8px 0 0;padding:10px 10px 8px;text-align:left}
+.stg .n{display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.stg b{font-family:var(--font-display);font-size:.95rem;line-height:1.15;display:block}
+.stg[aria-selected="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.stg[aria-selected="true"] .n{color:inherit;opacity:.7}
+.stg.seen{border-bottom-color:var(--gold)}
+.jpanel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:grid;gap:18px}
+.jq{font-family:var(--font-display);font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.2}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.lane{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:14px;min-width:0}
+.lane .mono{color:var(--c);display:block;margin-bottom:6px}
+.lane p{font-size:14px}
+.story{background:var(--surface2);border-radius:8px;padding:16px 18px}
+.story .mono{color:var(--muted);display:block;margin-bottom:4px}
+.nav2{display:flex;justify-content:space-between;gap:10px}
+.btn{background:var(--ink);color:var(--on-ink);border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn[disabled]{opacity:.35;cursor:default}
+[hidden]{display:none!important}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+
+/* marketecture */
+.lens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.lens .mono{color:var(--muted);margin-right:4px}
+.mkt{display:grid;gap:10px;margin-bottom:16px}
+.banner{text-align:center;background:var(--gold);color:var(--bg);border-radius:12px;padding:12px 16px}
+.banner b{font-family:var(--font-display);font-size:1.15rem;display:block}
+.banner span{font-size:13px}
+.mlayer{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(0,0,0,.16);min-width:0}
+.mlayer>.mono{display:block;color:var(--muted);margin-bottom:10px;font-size:11px}
+.mrow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.mrow3{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.mrow3>.glabel{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mrow3 .blk{--c:var(--grow)}
+.mrow3 .lm{grid-column:1/3;grid-row:1}
+.mrow3 .ls{grid-column:3;grid-row:1}
+.mrow3 .lv{grid-column:4;grid-row:1}
+.mrow3 .b-mc{grid-column:1;grid-row:2}
+.mrow3 .b-pers{grid-column:2;grid-row:3}
+.mrow3 .b-cf{grid-column:1;grid-row:3}
+.mrow3 .b-qual{grid-column:2;grid-row:3}
+.mrow3 .b-pers{grid-row:2}
+.mrow3 .b-drive{grid-column:3;grid-row:2/4;align-content:center}
+.mrow3 .b-cec{grid-column:4;grid-row:2/4;align-content:center}
+@media (max-width:760px){.mrow3{grid-template-columns:minmax(0,1fr)}.mrow3>*{grid-column:auto!important;grid-row:auto!important}}
+.blk{text-align:left;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--gold));border-radius:8px;padding:10px 12px;display:grid;gap:1px;align-content:start;min-width:0;transition:opacity .2s}
+.blk b{font-family:var(--font-display);font-size:1rem;line-height:1.15}
+.blk span{font-size:12px;color:var(--muted)}
+.blk:hover{border-color:var(--muted)}
+.blk[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.blk[aria-pressed="true"] span{color:inherit;opacity:.75}
+.blk.dim{opacity:.28}
+.blk.lit{box-shadow:0 0 0 2px var(--gold)}
+.mlayer.dim{opacity:.4}
+.gradial .blk,.d360 .blk{display:grid;width:100%;justify-items:center}
+.gradial{border-color:var(--gold);background:rgba(255,181,0,.1)}
+.gradial .blk{border-top-color:var(--gold);text-align:center;padding:14px}
+.gradial .blk b{font-size:1.2rem}
+.mgroup{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mgroup .blk{--c:var(--grow)}
+.tall{height:100%;align-content:center}
+.drive,.cec{--c:var(--grow)}
+.conn{display:grid;gap:10px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);margin:-4px 0}
+.conn i{display:block;height:30px;position:relative}
+.conn i::before{content:"";position:absolute;left:50%;top:10px;bottom:0;width:3px;margin-left:-1.5px;background:var(--know)}
+.conn i::after{content:"";position:absolute;left:50%;top:0;margin-left:-8px;border:8px solid transparent;border-bottom:11px solid var(--know);border-top:0}
+@media (max-width:760px){.conn{grid-template-columns:repeat(3,1fr)}}
+.d360{border-color:var(--know);background:rgba(134,220,203,.1)}
+.d360 .blk{--c:var(--know);text-align:center;padding:14px}
+.d360 .blk b{font-size:1.2rem}
+.strip{text-align:center;border:1px dashed var(--muted);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.strip b{color:var(--fg);font-family:var(--font-display)}
+.mnote{font-size:12px;color:var(--muted);text-align:center;margin-top:-2px}
+.lenspanel{border-left:4px solid var(--gold);background:var(--surface2);border-radius:0 10px 10px 0;padding:16px 20px;display:grid;gap:8px;margin-bottom:16px}
+.lenspanel ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.owns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.owns .kv p{font-size:14px}
+
+/* accordions */
+.uc{display:grid;gap:8px}
+.ucb{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ucb>button{width:100%;text-align:left;background:none;border:0;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.ucb>button b{font-family:var(--font-display);font-size:1.2rem}
+.ucb .sub{display:block;font-size:13px;color:var(--muted);font-weight:400;font-family:var(--font-body);margin-top:2px}
+.ucb .plus{font-family:var(--font-mono);font-size:20px;color:var(--muted)}
+.ucb .body{padding:0 18px 18px;display:grid;gap:12px}
+.contrib{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.contrib div{border-left:4px solid var(--c);padding:2px 0 2px 10px;font-size:14px}
+.contrib .mono{color:var(--c);display:block}
+.impact{background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.kpi{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:8px;min-width:0}
+.kpi b{font-family:var(--font-display);font-size:1.15rem}
+.kpi p{font-size:14px;color:var(--muted)}
+.kpi[aria-pressed="true"]{border:2px solid var(--gold);padding:15px}
+.dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pick{margin-top:20px;background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:22px 24px;display:grid;gap:10px}
+.pick h3{font-size:1.4rem}
+.pick .mono{color:var(--gold)}
+.pick ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.sub2{margin-top:44px;margin-bottom:16px;display:grid;gap:6px;max-width:70ch}
+.sub2 h3{font-size:1.5rem}
+.sub2 p{color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.seq{display:grid;gap:6px;counter-reset:s;margin:0;padding:0;list-style:none}
+.seq li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px;align-items:start}
+.seq li::before{content:counter(s);font-family:var(--font-mono);font-size:12px;background:var(--gold);color:var(--bg);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:600}
+.benefits{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.close{padding-block:56px 80px;border-top:1px solid var(--line);display:grid;gap:20px}
+.close h2{font-size:clamp(1.8rem,4vw,2.8rem);max-width:22ch}
+.fine{font-size:13px;color:var(--muted);max-width:80ch}
+</style></head><body>
+
+<header class="rail"><div class="wrap">
+  <b data-c="brand"></b>
+  <nav aria-label="Chapters" id="nav"></nav>
+  <div class="logos" id="logos"></div>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <span class="mono muted" data-c="hero.kicker"></span>
+  <h1 data-c="hero.title"></h1>
+  <p class="lede" data-c="hero.lede"></p>
+  <div class="ask"><span class="mono" data-c="hero.askLabel"></span><p data-c="hero.ask"></p></div>
+  <div class="flow" id="flow" aria-label="The three strategic pillars"></div>
+</section>
+
+<section class="ch" id="imperatives">
+  <div class="chead"><span class="mono" data-c="imperatives.label"></span><h2 data-c="imperatives.title"></h2><p data-c="imperatives.intro"></p></div>
+  <div class="stats" id="stats"></div>
+  <div class="split"><div class="list" id="goalList"></div><div class="panel" id="goalPanel" aria-live="polite"></div></div>
+</section>
+
+<section class="ch" id="capabilities">
+  <div class="chead"><span class="mono" data-c="capabilities.label"></span><h2 data-c="capabilities.title"></h2><p data-c="capabilities.intro"></p></div>
+  <p class="callout" data-c="capabilities.callout"></p>
+  <div class="legend" id="legend"></div>
+  <div class="partners" id="capGrid"></div>
+  <div class="panel" id="capPanel" aria-live="polite"></div>
+</section>
+
+<section class="ch" id="lifecycle">
+  <div class="chead"><span class="mono" data-c="journey.label"></span><h2 data-c="journey.title"></h2><p data-c="journey.intro"></p></div>
+  <div class="personas" id="personas" role="group" aria-label="Choose a customer"></div>
+  <div class="signals" id="signals"></div>
+  <div class="stepper" id="stepper" role="tablist" aria-label="Lifecycle moments"></div>
+  <div class="jpanel" id="jpanel" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section class="ch" id="marketecture">
+  <div class="chead"><span class="mono" data-c="mkt.label"></span><h2 data-c="mkt.title"></h2><p data-c="mkt.intro"></p></div>
+  <div class="lens" id="lens" role="group" aria-label="Highlight a lens"></div>
+  <div class="lenspanel" id="lensPanel" aria-live="polite" hidden></div>
+  <div class="mkt" id="mkt"></div>
+  <div class="panel" id="blkPanel" aria-live="polite"></div>
+  <div class="sub2"><h3 data-c="mkt.compTitle"></h3><p data-c="mkt.compIntro"></p></div>
+  <div class="uc" id="compList"></div>
+</section>
+
+<section class="ch" id="drivecec">
+  <div class="chead"><span class="mono" data-c="dc.label"></span><h2 data-c="dc.title"></h2><p data-c="dc.intro"></p></div>
+  <div class="tabs" id="dcTabs" role="tablist"></div>
+  <div class="panel" id="dcPanel" aria-live="polite"></div>
+</section>
+
+<section class="ch" id="usecases">
+  <div class="chead"><span class="mono" data-c="usecases.label"></span><h2 data-c="usecases.title"></h2><p data-c="usecases.intro"></p></div>
+  <div class="uc" id="ucList"></div>
+</section>
+
+<section class="ch" id="outcomes">
+  <div class="chead"><span class="mono" data-c="outcomes.label"></span><h2 data-c="outcomes.title"></h2><p data-c="outcomes.intro"></p></div>
+  <div class="kpis" id="kpiGrid"></div>
+  <div class="pick" id="pick" aria-live="polite"></div>
+</section>
+
+<section class="close">
+  <span class="mono muted" data-c="closing.kicker"></span>
+  <h2 data-c="closing.title"></h2>
+  <p class="lede muted" style="max-width:62ch;font-size:1.2rem" data-c="closing.body"></p>
+  <p class="fine" data-c="closing.fine"></p>
+</section>
+</main>
+
+<!-- =====================================================================
+     EDIT YOUR TEXT HERE
+     Everything the audience reads lives in this one block (CONTENT).
+     Rules:
+       - Change only the words inside the quotes.
+       - Keep the quotes, commas, brackets and braces.
+       - To use an apostrophe inside 'single quotes', write \'  (or use the curly ’).
+       - Pillar letters: K = Know the customer (teal), G = Grow with intelligence (gold),
+         S = Scale experiences globally (coral).
+       - Save the file and refresh the page to see changes.
+     ===================================================================== -->
+<script id="content">
+var CONTENT = {
+
+  brand: 'Intelligent UPS',
+  nav: [
+    {id:'imperatives',  label:'Imperatives'},
+    {id:'capabilities', label:'Capabilities'},
+    {id:'lifecycle',    label:'Customer lifecycle'},
+    {id:'marketecture', label:'Marketecture'},
+    {id:'drivecec',     label:'Drive & CEC'},
+    {id:'usecases',     label:'Use cases'},
+    {id:'outcomes',     label:'Outcomes'}
+  ],
+
+  // The UPS box is a text mark. To use the official logo, set src to a file or data: address.
+  logos: [
+    {name:'UPS', h:40, src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMoAAADwCAYAAABBhPtjAABCaklEQVR42u29d5xcdbk//n6ez+ecKVuyqSSBBAgloKEXAQHB0KVGRdGrguBVsV/rV6/eH9d2lWu9drEgIBIRkN470jsEAgHSe9k+M+ecz/P8/jizm0KyM7tzdjO7e5685pVsycz5lPfTCyGlfpEqCDcg16loavTQGAYYSx7GkqJFBONBGKdCEyyjSYFxRGhUoAVAjoCMAlkofGJYAAYKBgFQWAAMgBQofwsKQAhw8ZdwAJwCERECKIoKFAF0E6FDBQUitELRBtYNqtwGlXUqWK8G6yVCqzNoyxt0oBNddDZceqLVEaVbsJFemAt/ehbNvsE4dpjEjClQTFWiqayYBMIkBSYQ0AJCMxR5AFki+MQ913xLZJVf2OTvLf890FOjrZzilp8v8UsUrgysAhE6oGgFsE6A1UxYrqrLDbA0FKxwipVZg3XoRnsKplEKFL0NDQgxAQZTnWBXUd6doLswYRoUUwFMANDMBlnYLXao59LLFpdfa7v3Q3LIm4Kq58VbWV8EiKAARSsIqwEsBfC6qi5QwusCLPJLWI6zsJ6orpedAqUqQFyHphJjR8PYjYj3IujeAHYDMB2KScxohLfJDuhG7ttz/KoYdUQ9+8FbAZMDJEKowHpSLAFhgROaRyzzrGB+a4SlY89CawqUegXFzZgYCmYwMItAB4DwFgAzoJjMHjIwm6shvVJgFAIhESDxJq/yvkqIEMAqAK9D8bxCnzaEZ9sMXm85CetToAw1KO5BIwqY4YADSOgQEA4AsDsBkyizBSAkBcP2BJArQomwEsDLAJ5k0kfh8OyLBSyadTaCFChJAuNWjAsjzGLmI0j1MAD7QjGNM7CgMiBcKiGGBXgEkAjdAF4D8KSqPuSAR/08XqVjUUyB0g9aPxdjGrPYhw0fRdAjFTjAMKbAw0YHaSophjd4TPkFQAIEULwuiocJek/o8HD2dLxWb46C7Q4UVRBuxO6OcDQxHa+Kww1hOvwUGKMOOApIgC4QXoDiHoHeYQM8RXXgINguQFk8F7nJWexvDJ0E4AQF9jU+8iAAUQqMUQ0cLoOGAYSACJYAuD8SvcU3uI9OwdIRDZRl1yM/ycOhLHQGgBMA7M0ZECQGRwqMlLZ6OQ0AW9YuAqx3ikdBen1IuCN3Cl4bEUDRufDDHN7mWTpLBKcwYya8sjrlUnCkNABpUw4CS4AOKB5W1msCh1vzp2LRsANK6QbMMobnEHQOAfuRn4IjpUEFzQYQ7lXRq0wJd9IcrKtboLRdg/ENOZxCQv8G4GjOIJuCI6UhBY0CEmIpGNe7SP/mNeJhOhZRXQCldCP2t4Y+DMV72MM0IDbCUnCktF1A02PTBFBRPKGgKwzJP2p1AgwIKPonZKNJOImZPgZgNnvIIAI0zTNNqV4AQ2XAMCAh1gL4p1P9s3cKHqIB5LD2Cyh6Dca7DM4hogvYYL8eF14qPVKqe9XMAxBAQHjAqV7SClw/4RS0JwqU7usx3bd8LkHPZx/T4RC7dNMzSGk4ShkCJMIrqvQn4+QyOg3LagKK3oidhelCEM5jHxMRpupVSiMENHF9KSTAagCXhYH+Pnsm5vcLKHo9poulTwH4KGcwAQGgkm5uSiNULfMBCdAOwd9Y9Fd0Gp7tEyj6D0ySLH2KGZ+Aj0kpQFIabXaMBCiIYq4V/cmmgKGyBMmHjAuMoS+yh+mpByulUW3HxBKmAOBvLHoxnYqXqHgT9vRAV3IGB6YAGaUXY1PdgnrZ59abV7xJT+/9Wzd+TZv+7M3tNmiT/7z5Z1BlyxlbadJB22ziMVCPbA9gEKBNBFdao9ibfRyIUurFGrEA6GmCtGUjCSGFA0IHLYWEYkBaKBEVS9BCidBdIu0uERdK5ApF4q4SuTAkKoawhRJFYUgIQnAkREEE5xxBFYgE5HoywJU2v/akSgQYBgyj/G+Fb8HGgK1R51lV3wIZX61vEWU81ayvNuNBsr5KNqMm66tmfSDjK2c8lYyvnLFQ31PyLOBZhWVQ3B1HAQJttUNORFsFkyqAEkCMMWzwCesE1roUJMMWDFsDgkAlJBRD0s5u0rZOQmsn67o2xrp2xtp2xoYOotZ2Rns3aWeBqatIVAyAICQKI4ovuwNUiVR7391s8vHeZvo79VbQVx2c0y2+KH9tt/g1b5N/MxGUACJSZe4BnLJnQdaoZjzA91RzviKXUclnQbmsaHNeqTGn0pRXbs6LNOWVmhuUDpwZmlymjzY6AjhBZC0hm3b3GgaA2MgZY3KkQQBt72Ksa2NduZ6xfK3R5WsZK9YxrdlgsKGLqKObqVAkCiLACcWFcr23Ln5vIo3/Lt/y+CICnt1Sl6qP7eiVTWXOHzmi0AFQMrqJuqUaS4tNvtcDdAOFWqt61UUboj12dlYrZIRZgJvjj0ypbrwvPaAAAActFhnrO0hXrjPyxgqDhSsMFq82WLHW0Lp2os4CcykERGI1hygGAfcAgABrAGtG1jlv2q+Mtgrnba+3zDA0iso9OSvwAhs5ZE16P+tDUjjSrm7SFetY31hhdP4ii1eXWSxdbXhNG6OrQCaMYjAwAczaKxV82/fFSGkbmlWVW2YzViwo1b2GDBimDAwFgiLpyvVGX1tm9MU3rM5fZOmNlQbr2gx1l4hVQb2A6NHH/RQM24OsEBo43YfBlRhGAYUWC6xLlrK+8Ianz7xqMX+RpaVrDXV2M0sZFKYMioyXAmKwSQE4qRYoQk0pUAYBGADCIumS5Uaee83TJ+dbfXGhx8vXGuoukgFim4EZ8FNQbJezEgFFEVE1rgoLRWqi1AoOW7YxQtIVa1heWGj1yZc9fW6BxwtXWuoskCEAxigMA9lUfaoXkUKiqEpOWGZk0h3rJzi4DA4FurpYXlngyaPzPH18nkcLlllu64xVKcMKa1Jg1DVWqjXmU6D0ExwCXb/ByNMLrD70nI8n5nu0fI0xQURkOJYaqSo1PEgAdYoQcbJKX1qDs07QlOpelcGxep3Rx1/y9N6nfTyzwMOaDcaIgqxRmFRqDFtpEoYVXL7xT125fCWlN9kcgG5oZX3spYzc9bhPT77i09o2ZiAGRyo1RpnqRXE4f3SDA2V2YRTFbpKnX/T19scz+vDzPq9cb4wC5BlNXbajFyhiAWRHtfTwFHCkry8zcsfjGb3j8Qy9vtxw5Ig8m0qOlMoSBbRZduboAEhZenR1sjz8pC/XP5TFky953FFgY42OyLyolLZOVQYc1apDw2iwUja1PZauMHLzI1m9+eEMLVxhjQLkW00N8lGndhFCV1XAUayOcGO+V70KSZ952XPX3JfVe5/JmNaOWHqkqlVK1apeIzIjsse1WyqQPPhURv5+dw5PzvdMKSTyvVR6pBRfE5FqI/MjzEbpAUhHB8udj2dl7l1ZenmxNaqxcZ4CJKXN1C9UCRTQm0ovhzVA2tvZ3fBQDnPvymLhCmuYQZ7dtPNASikNRPUa5kmRcT8mRVsbuxsezLm5d2Z54SprrVFkUumRUp/GPOAcQqCyVmVVkRmOzLbHSO/oYLnhjpz72x05WrjK+Nak6lVK1ZNIdbd/2MVRegBSLJDcdF/O/eXWHL+xwnopQFIaCIWuuvLeYWOfEGKAuJD0rkcy7k835GneQs8ao5QCJKXBt1GGA0jixgn61Eu+++0/83h0nm8IoNQGSalm1avqpEiq36TIHk/WoqXW/f6GvN72aIbDiDgNEqa0PSRK3Xm9NjXU/3ZH3l1+e85s6GCT8dJIekqp6rVRzVLonY9kol9f20CvLrVemoeVUipRtpAibyyx7pfXNOhdT/gWQGqop1Q3QNnu3YrIU5RKJFfdlnd/uDEfq1m+pi2RU0pVr02N9efme9GPrmykp1/1rG9Td29KQ0fO1TlQyFN0dbH84Ya8/PXOPBdLxClAUhpqEq024KhDm2hfliL61DzfXXxFA154w7MZP/VmpbR9qOrmEkNZuEWeolgk+f3VDXL57XkuhcS5TAqQlLajRKm29zAUdrADjj0erXkLPPeDyxv16Vc9m/EUvk1BktLwMeYHVaKQAZxA596Si355bYPp7GaT2iIpDUegDB5IfMWqNcb9z+WNevcTGetZpdQWSSkFyuaqlj70dMZ999JGWrrG2FSKpJQCZVOQWCCKIJf8o8H94Ya8cYLU7ZtSCpQ3qVqrjfvOpY163zMZm/GUbNrZOKUUKJupWnj8BT+66I+NtHiVTVWtlFKgbAYSBkCqV92Wi346t9EUgzTCnlIKlDfZI4US5Cd/bZKr7slZz2i5NVBKKaVA6bVHVqwy7luXNOkjL/o2m0mzfVNKgfImkDw334u+8bsmWrTS2jQNJaXhSqLVYaBfQOmJj9z+cMZ9589N1JFG2VMa/qRAZWWoaqD0GO1/uSEf/fzqBqMAp/ZISsOdmOCqwUFVQCEDRA7ykysb3eV35K1nNR6cnlJKqY2yUd1q6yL53qWNcsvDWS/jKygFSUqjTfJU/A1PceMDWdzwUDb2bKUgSSkFytYpiMBpKkpKKVAqkBMK061KKbVRKlAYpRuVNKnGfW9FCKKb124TbfRXKt78M8MKJoB5GK8fcRnu1ta/NTs5Xm+87u2h/lcFlGpaumy50L4cx7SNb9IgHAYG+lwJP48IEAlBBGCC5rKiYxtVJ411mDxeZIcWoXHNguYGRT6r6lv1YrWXwu4iUVs30dpW1hXrGMvWGKxab7itiyhyRIbjcd/1bj+KAlEUA8P3VMc3i0weJzplgtNJLUJjGlXyWTWeUUSOuLuEqL2LaXUrY+Vaxor1hta3MxcDIiLAMzpkzMJWy/0qkWGoMfFvEm3kAhRfOlKN76hI/H7ay1WJVONyYVUQc233UwFEEUAEZYYaBpW5cG9jGsMbn6u8PhXZ2NncCUEVrDWEicprQuQIhlXHNYvutqOTWTNC3XuXiHab4mhii1BTTglWGVuuW3sBu/n8GoFGAen6dtbXlxt9+lVPH5vn0fwlljoLzNYo6s2eDCOCE2Bcs7h9ZgR6yN4h9ts9xPQdHI1pUGarhK2fu9e7FyFpazfpsjVGXnzD6mMveXj2VY9XtxoixOMHB5NRJJJmH0Sk//G+zujYQ0qkIfWKSUPxVSxzdi1zFS1fRKjGjgInhMjBLVxh5Nt/afLEgQeyaFUgn1X31fM6ddI4Id+o+B6MtQrfQIgBIkUZPEQ9PEChTqAiFJ8JlG9/JOt+e12D6W/pcuRicPieyoypTg/dO9DDZ4XYa+eIJ44RA0/jlbnyxiigUb8WS9aAJo0XTJrocNj+AT4ekL6xwsi9T/vRbY9m6NWlHitA27t5RxARmFT3mRG6U99e1KP2DXjKRDEwShAAQlWvnwjU0qjU0hzhrXuEOPu4gq7dYPSxl7zopn9l6ImXfC4G8aSDwQBMIkBRBaaMF5o21VkE/XzKnl+3ymMaNGICpIbn8KzSkfsF3NwiBAfT+wHaj9axGcUub7iwPDG24oJEY67JpLrzZCfHHBDIOw8sYeb0yGTyGo/VcPHCNKBE9huu/J4AmEC7TXNmt1268cETCvLAc7674rYcnlngGSYMefFc5OKRbwfNDNxHTi7g8H0C42WU4AhwgDoa2JoV5csR6wMTxgidcmSRTzmspC+8bt3lt+fk7iczHITJjwapzpivYnyXE5Q3YWAPQiAEYfUNyba9ocRBSEBI0AEijqLqn6MUEppyIu/YP5DTjyzikL1CzjeKB4kvchLAqOoSRQAiQtYDH39YiY89MJA7n8i4312Xx4Jl1ma8obFhigFhp4nOXTinS04+vGSMp4xwcPZBBUBAIIBm7R7a/9k91Gfme+4XVzfIE6/4xrdKyQGFKjNwJxgeFOtSonGa26CbeZED5hxdCD98coF33TEyIBCioQFHn6AJCJbAJx1R5CNmBfLra/LRVXfnDBHI8OB9bhCRnvy2YvTFD3TxpInOQzBEjAIxkyCA9t8rtL/+Wpv85uoG98ebc9ZLqNidiRCNpEKS2NZAzdCu5E3RstPi3e8oml13joxGRBpSzRIxyYurAaE5r/zVj3Sab1/Q4fIZlcFw9ZcdIfrZd3dG37+ww04aK0ZLQ78XCkBDgucpHz4roApOzv7dBwCCEUSiICe1I9/3KheiUY9aWsdxJhUAIdG73lG0//eFNpnYIi6IKFGQEEG++eHO8Pyzuj1W0EDV7yQRkzRDYNX6AUqlwFPVnFRr32jL8KpoX65MWveMRgFoibD/3qH95RfbZOp4F4ZRMk4FUejXPtjpzjyu4KGOJGrSxESVxZMIDcl4COfqJ2TGDNfnsSvADPUtFMNEd9WAsMcukfeTz7Zj/BhxUY2cvxQSPnpKd/Tu4wsWQRwPG25U7Y1LxLQjKDzTE1LcztIguQ3UJDe6nsAyc0bofe/f2yXjqcgA5WEQEo7YJ4g+fla3QTg8QVKNLZooUIA42l03lyGBQ/OsVjViZjiWHWhAOHS/wPvC2V0uctTv3RIFmvIiXzmnE56nXI8gMQaa5NkM47S6rRvXEqeO1LxF1Wyy4ThnaVhuVkA4e3bBnnxY0RX76cINQsL73lmQGTtHVqP65BRelUAxVcK8MlDi9I5hkz+sWv1wmNrFtjJRMvNlyABkFeRv8fIUZOOeBZTwPoGIvvj+LtpxgqvaXnECTBrr5H2ziwSX3BORwcY1W1VixC9Ptff7JnkJXq3qZREnQ1QStVKJ+3pWR2OniURCv06ga9axrNxgsLaNtbOb4BzY99W1NCpNbBGaMt5RS7MSGY2DmgkwA3XAhAnOfHpOV/iN3zczTOXlhBHhhENKMnGis0kEEynOR9OVa4w897qn896wWL6W0VmI37u5QTF1vOjM6RH23iXinSY6Zj9OhxlKN7RFAnEUIpBnMKJqIC1Xxb2UY6Pf1HJRXn3d03+/eAx1F4mi2NfW88nEDPhWMbZJdI9pkTv2gECPPSDgceOdScQdGxJOPLxkr38wkEdf8vtMAlUFMp7qyW8rUa23hgiAVTz/qhddcXsOj7zo84YOZtU423vLehwiaFNedOa0SGYfVNLZBwe0wyTHcLTVuA0nXCaRmNuXqFagKJwmYDMpsUsijlKu7+ir6VMixVMEdBZIOrvJWAvKsG5pdkEVWNvGtGp9hu9/JqO/u97JOccVwvcfXzDZDFhrUIxVAespfez0bn3yVU9Ut5257QTYfUcne06PuCa1iwCw6p9vyEe/urbBFANi3yoyfScyUjEgevIVH4+/5OOSm5w78ZBS9L7ZRd5lWmQ2k7IKeJ4SUVy6kYS6lpB7GMoMl8xb1UdQghkeE7bpJNb4d9Rw7RpnEMafQn1w37LjAFlfaW0bmx/9rdG78OIxsnQVO6oxU1ZDwsFvCczbZwV9Ru0jR9hv91Azea3JHUxWceVtOffjqxqtlOfnVMNwmGLpms0o2jvZXHFH3vvQt1vop39tjNZ3kFBvhyACMyxzcs6qZIAyzMtStzeVQjLaD2vHMJDLKJ6Y79tP/2iMLltpoppDwgw657gC9eUFIgD7zKitfQJZYOES6355XQN7Vmmg94YZyPqKQon4Dzfm7Ye/PVZvfiAbgaAwChMrZFI3QOnRH5MIOCbkzVERcrXJJYKJJWRFJ0bNYp2AUkAykPB+1le8vsLab/2+CaUSpKZniQgH7RWaWbtGsrX0lnKtj+482dVmn5Di6nuz2tbJnETsjctMY/laNl//XZP5yi+bZNU6I415VabkLiSrwo2k7GHdpLxnsD/IsMIY1MwggpB0oKpM1lc89rJvr7k351CDCqYKeFmlUw4v6tbKKlSBMY2qO06QuDJxgJpHqZvkXy/4iY8HsQbwLejWx7Lmgu+04M4nMs4mmHjFqMI9XKkehQiwjBHlHra2b45UtlG4dicGENRY6OBZxd/uynJXBwvVwqUd4Zj9AxrXJCJbLF0UmNTidEyjDPykGVjdanT1Bh60upisr1i+lvmnf2/wg5A4qbhLVY8r0rfjgBlkrRroyBFN1bTFIQIx1S6Pw4hqAps1wKJVlp+a7ylMDVLFAZMnOT5gj1C3VL9ECOPGiHpeDSlCBHQVScNBjuYbAxhGovlnXN0H960ZlDuu1AVKVKtrr5SIEwOQJNLsw6h2j6EI6NF5Xu3TnBj0jgMC3Vqbp6asUjVByQoMiIZjfhxXubgKF0aVuQ7qWqi3TRBhaDTBRD6kFNZudRoGnl3gUVSi2pIBHeGgPUNqahDZkjtyreq1AmObhPJZHXZ1K5zETWECrKmPpRMNXSCGe4z5WqVBIuqGYtEqQ6vXs9R0qgJMneh4t6lOt8z/Ch2optUKMG6M0C6TI4mERhdQNlG9RhRVw5WZk0nSC4La34UJaO9menWpVXBt3i+TUdpnRqibllTH4z9Y4WjAupcqYHyl4w4Khkw9riugVHuxhspGSUK00RCuSSSZcxABzXvDJiJS99093Kx4jUmxegNTMaDa7KCIcMrbi7zrlMgNp57WCeRWxbor1UlkPhHVS5OTFlVe8MTWPn+JBVyNvMIRdpvqKJ+RXi+OYWBtK9PqDVxTRp4K0DJG+Ksf6FRrINtbsgxpKbA1YMMwdRKZT+QxDFcu/KFkOqtr4JKp9zEc2ynFItdm0CswebzQ+DGiPSAmAjoLTC8vNjW5oIE4t+ztBwbm2x/riHIZTbQrzEA0h2qB4hJAJdWLe7gHLLXvoBombNMdpXG/1Vhf15ouJUVRMrKLGVjXxrS+nbRWg74hqzR1gqjbxCJRgB56LkNJcCINiU56e9H/zVfadOa0MCqU6ruDCwNJNMBTRzSy+oNR3KGGKkidRJJBJaELwnFAj1auN7UZ9ABglaZNdJsViFmjeGSehw0baswA6BWlhFm7h/b3X2vj988uhE6gkatfoDikNDBVx8IStK4K1qKIaNmaBOqGCZg6QTYTHoaBlesM3/NUxiGhXC0N426W3zivw/7oM+1up4nOFYL6ky61NI/v5T6G4+j9aANKPXrEFcDKdclgd/I49yYbzLDS3LuzVOwmScrZoQIgIjr2kJL98zdb8YHjCiEACeuocQVXuftUCW0jMI6ilawPggoloLEnzWJWbeDaPRoKTBijb+pSYi3w0mLP3PRQVuBrogDXgDCuSc3/O7fD/uI/2tzeO4dRMaAhaxZSG1Di+RqjbiZwdUBJxs8XRMmlPxEBa9sZNSf/K6EpL2TNm4FsWemSm/K8bo1xlPDNUBcb+m/bJ/Au+Xorf/Y9XWEuo1IKB4cTJ9euKN78tH5xMNWlJLNcCWjrYIKjml3EDTndat2IMcCyNYZ/fnVeQKqDoYNqSMj74AvO6vL++PVWOXKfUlgKSZMeQWKGulPkaKR6zIIlUnQViYKw9uub8VSt2bpTLuMrrn8oZ6+/L+vIHxzzVMsTyvaY7uzP/6Pd/OdHOqLmvLokpUt/4igpDUgKEJjjgar15mAoBRAnVFu/TAU8C1ijW7XCCACz0sVXNvKL871osMACABoBBuD3Hl/w/vT1Vhy5TxAWA1IZwp1n0MhzDw8Vp2euQ88XAaWIOAhrZ4KGYazZdkTGMNBZYP7qb5pp6XJTczeYSuqpBoRddnTmZ19oM595d1fEBBmquAtDR1YJ71Cm2dfl+hEnR4om0lmhokPDs4olq4354i+asXL14IKlR7pYAn9sTpf348+0ufFjxAUhDQFQUhpxSAkdSRihZiObYo9QRfM54yleXuyZz/9siMBSli5HHhh4vyunwJQGeVbkiBtNl9L2oYyneGmxZz714zF4bYl1g2mz9AImIOy6U2R/8cV2OmDPICgOIlgYgKbHPJK8DHHtiElg1Gd5Qgz3ByyvLbPmwv8dg8ee96ONnRsHcbkhYeI4MT/9fDvtv0cYDla8pWbVixC3M6qXsXJJpdkPV+eDolz2YLXmsxWBOulfbx3fU6xpZfO5n47hubfnQjCUBjlcrRHQ0iTe/17YzrtNjaLBSNtPprJOk8uAHU6UVOpO0izGGjhTq9uagDCCRlH/KxqtAcII/L3Lmux/XdLoWjvjvsCDCxbCpEnOfPffO9CcF0k6MJmQMU+sCXSiV0GkCh0ubitFMgzCM5pYcF4V8L1yRL3WDpYRUSQDwzEz4Fmla+/P2fO/16JPvOBH5OugVsJqQNh7j9B+4ewu54S07oDiYhFd80A4VdR2Y3TTrpWDjzZC/UkUBSGfUXimxg0goFiimjJ4CeX+yMut+dSPxvBPr2iM2rs37To/CBQQzji6aI/ct5RoBJ+TuC3OAc7Vh/eMCOAhSuG0VutO+qkATXmFsbXmkCk6C0TOoebaVc8qRMF/vDnvnfvdFr3viUwEhpJNXh1TBdgqffy0bvieSlKimpN6uJpVEIrnb2idTG0vQ2DYxS4VQEuT1FzXDgZau0gjl0yNN1EsXd5YbswXft5svvh/ze7VRbEbOfEM5JCwzx6hOWrfQJIy7Bk1ZgaXvV4URJTICIl68QkMW6AosEOLAAnc7/VtDElYZnoWMAZ05+MZe973WuiHlzZGS1ezS1wdY9DZxxQqptFXa/RzElJFlBAlEAlOI5/J0JTxySRArdowOJY3Ic4+LobEl92Wtx/677F05S35UCjBtlcR4YCZEe86xfWZDxZVWafJ0NqLspyDxv1za6wV0kTPYtA5t2EYoPau6UlyUsPQHSdJIhWOy9eZQd1IpngIUHs38fcvb7Tf+VNjFDgk07hCgUxe+O2zAo0SGPNde8CR4iS8UkRcD4oKE5hZbQJR6Ui072CbYXDNKk7ctzkx8GZ80SnjHNUygoNijqwr1zKGorGhicfM0dx7ct7/XNronEITYR4KHD4rSKSfQ2IBxyAYcZqTDtGwPTUJ1bSIAi2NikljpbbmURzPMVm5gSmJYa7VUi6juPq+nJ17ZzZCEomVQth9R0ctjVpz7UpiXq+uEtWMfsuxmVMPBr0TDFXLHDIGXiJAEcKOE5w2N2htLS8IWLOBdX0701A2DSHEQcpf/7PBLFpia6/HF2B8i9CO4526GtWvhIBCVChSzX4W34fhekjTpNiTN1QNmJLqsukE2H0np/BqG28NVixaabS7yEM+9McwsKGd+dJbcwKuMRKkAHtKO05yiUiUJHpao6O71pQBgldPpbWKoWzCpgnhG/vsGibyRi8utIm7hquljKe456mMWbXa1J5QSaDJ42SbZ1ktgBiUTCuizkKNQlqBXFbVmLrByVA6IGr256oC+azK3rtEhFqH9ESkLy60261XGzOwrp35sZd8QQL3YVxT7Rl5rIpMpVuhWtk0rFmixAfNWb/msWWKUVhj4wSYOsHpTpNcTbAjBlo7SF5dYml7M61nFthETjKXqb3tbWXVS6GR9D2WgAho666x6VrcRwpN+Ro9FKRqhlnDcJuATI8cYd/dQs3ktDbN3iheXmSxto3ZbMdCcWZg2WpDtUz46l2Sqd0WT2wrOrpqbC6qQM5X2qFFIHUwhjuMiGSI5gx6tnZriAh62FvDRJpzP/Kir9F2LsQjAF0lUpHaMz5KQe3zZ7jKO1zpkNDeRYoaEugUADyl3XeKtB56zQ6nSkknwIQxTg6eGRJqSYsnICySPPKiR7YObEXPaCJzd7qKtcuDqt4hCvv2EjIp2rqYkuj8sd/uEYi2/x0tJzEPi6TIICTMPiiQ8eOdqWnqvVG8stjK6ytsn2rXUByOKDBprCiM1uymX9eWRApLFVe70oNSPMAGhVKNTbUc4YDdQxrbJNtZqmjPANIhAUotSo4TYPwYkQ+dWOCavV0M3P5YRosBbZMzUhwR1iAc3BkmqjHTrNk4cNDl68w297jaNTAxPNQcAQG6C0RdhdomxqoDJk10fNhbk6sjGDBHE0QyRGXJtYyjDiPSz8zpctN2jIzW6O3q6mB391M+e9tQu0SAMQ3ifvjJ9vCdB5UiBbQ0CIARAVoaRY7er0RwtamSpSLp0tVmm6k4YXVjASUxG6UYErV3JzLpic6ZXUDG0wGVBScy9jpuIqdDVUQ2EDesKlAMCeee3O3e/c6C1VrLXq3i/md8XbzasjF9f+6hbwnMjz/fZn775TZ3zAGlSAFJEjClkHDmUUW34xRXE/jBwOoNRle3Mm1TlazumatraePZvv2+REAQAhs6WEG1T4zdb2ZoTjmsGBX6mT/W0+yBE7BxhjDXC/3NRggjghPoJ07vCj//vi6DGscZEQEuIL363iz1lYgUZyeDVIngiA56S2B/9rl285svt8nsg0qhYUgxINTSAaUYEPadEUYXnN5tUGt6vFHMW2y1s5t5W8zT86o4ZYVaVFIvCJTxKkfvnRAtXME4bP8kFFSiz763ixcstdGzr3nW8xR2K3Pfe0qQncRTmQyrThkn4lkdVpWJhmCrkSCRiy/hHjtF7rPv7dJ3HFSyiKj2nDRP8ehTvnv6Vc/4fdSxK4Csr+p7cdKlhgQC6OC3BPbgvQJ96Q3PXXNf1t3ztM+rNxhmAlmjVQ2EjVzslJi1axj98FPt1NworFHtibaPPO/1maZSUfuIp0VFVrU8FbiPN8v64ip5yJiAR17y8f4TClqrEawOGN+i5jdfaZNr7suGN/0rS4tXGVMMqDf/iFnVt9DxTaI7T3G6326hHrxXSDOnR9zSoKw1JoUMpTNBFVwMqHduPW3i+ekBQT6rsvfOoZx+ZBEnH17ihgYxmkCXESIgCkj/dGseIkR9pYyIEprzor5BrwxUACgDZu8Zof3GbiE+vs64B57zo7uf9PHiGx5v6CB2EjsItrY+w6rTJjk57e0lOXt2wYxp0ppBQgx0tLM8+pK/1WFIPWvP+1VoVYrQglCqdK0bcpXfzBrFM696vHKNkckTxdR6UdUBTXnlj5zWzeccV5BFK60sWc3a0c2GSXVMo8qksYLJ4xy1NKpBmcvBETSBSx45GpLsYXWEt80K5JNndMmK9YzWTkYUAcTQppzSlPGie06LaNaMkGbs6Nj4yogImlQrHk9x90PZ6PGXPOtXqAFRBZobFbCKLS+yAuiJ4UxoEXPWOwvmrKOLunoDy/zF1r240OrCFYY2tLOWQpBhoKVJseuUCAfuGWLf3SNubBIPEUGjBNZlFY++5MvytcZsa11Eqg05lT6rfOMgQbuFor3SZzblK18ZZmB9O/PdT/vhB04p1K5fojwtNiD4FrzHzhH22KXXuiYoGFqeaVyezJQkOQcTtzvQvi5OzdITDthzuuM9d+1kCBRuk480CvRU4woBLtl1EgPtbSy/vi7PcUJ9Zc7QnK/s4eg5NwJo0lgxkyaUcNRBpTjFKSp/DJXXx9jI4JI8w4j02vuzfToVmYDGXFUSpYNBaKu08LFNWlUQ0BrFdffnuNiV3GjlHk6mUawTa1B+hTHnURmEABgBTuH6yl0jAiIHB0XNa9UyADQigoJ6/qgj6l1vNAjOBau45Ia8vLbcmmoi8apAc776Di9aBk3vuYWbrA8gjcrrC5PRAnrPxlM8M9/KY/N8sy21SxXwDLQ5XyEFI7aNVzMUa/pctgLjm6SqlAZrgPlLrLnl4WRHK28PCkOqmJs5GFku2sMYBnn7yFc8/LQfXXlnjjP9KLv1auxGMNjrIwLEQf94S16DaNuBU0XcCaa5QVBFf4FVTITlfVu1hHHNAt+rrt2pYcUfbszRhvUsNIyHbkdu5A7uIgusWm3cd/7SRE7A/ZGIXO+jpzzFPU9k3IPPZUxfNpcq0JhTNOYrl02r6FJW1SWVWEBLk1BjTqriAtYAi1db86trGgZttPJQ0Ejtzk8MFEuQ/++PTbJ0tTH9TfEPo/o9UTLAunUsP/17I6FCIxdRYHyzaD5bASgCOGAxO8WiPqs3FGjKKU1oFnVVXp6Mr/jHfVlz04PZiIapChaEVBHmIhhWJWLEgFPo9y5tdA8973uZfp4NEbC+o8a6o8FaGwGi0B/+tVEWrazMAEQIkyc4NX30FyAC4CDMWMjEWAiHsK+kMZtRmjJRtNr6jHIaCX3/8kbz5PN+RJlhBhYLECoHWUWIhhNIBKo/ubLBXfdAzmYHwMCYgGWrDSSkuhIrRACs6iXX5d2tj2ZNNWtTBaZPkr6jg3GTkU4LLOJQsVRQwfPFwIwpUb8MMMNAd5H4K79u4mdf8oYFWIgByijmv2qjax/ISiUHRlLzUYZCJQkd5Ht/boouuy1vMv7AMhcMKxauNLymlRWmjkDiqV51W8795vq88avMyiAAu02tELCJPV6rIFjJ+SlYDcXyPpGlwMzprt/JhtYA6zuYP/fTMXTfY5l4kEwd8mCi2AvUVSL543X58Pzvt/Bzr3sVxXdS81EG27vV2knua79qdnPvyXkZf+BHwByf52PzPIGndcHYYFQvvSEf/fDKRsOMqtorxTlrqrtOcX034mBAFQvpdHQzHYxQFQv6BgphxpSI8pn+z5vwDNDRTebLv2o2v/tHgwsEQp7WFUBCgd7+cDY87ztj9KdzG71iidivYnZHPY/kI47X9sIrXvjxH4zRO57IeNkE7EVm4K935Hj1KuMoo0PScnVbDKCzBPnun5rcT65qtEyoulmfKDCuWWTHia7v7gpxys2LZW0cANFzIJ2zzf/ggKkThCaNdbp0tYHpp9g1Jh6j8ItrGuyj87zoc2d3yb57hgZKlEi6Qn82GIitD6Po7mJ54PGM++sdOfPcAs8CStlhHv8hBuAp2trYXX5bXq64LWe6S8xJrcszivlLLH/o2y1yznGF6Iyjizx2rDCicubAYJ+dBUCqT7zgux9d2YAXF3o24/fPueqEsMtkp82NylrBkaWqT/cCxYg81ZcIUgVyeaE9pzlZuNIOqH6iZ5DMk/N9++8/8OTEtxXdB08o0J47R3Gja5dsdPZNemwspoGIdOFyI3c96ctND2f59WXWEmGbiXPDBhwmTi1Zt4HdrQ/n9G93ZWnRSuv5nsJPeG3WAGvbmH98VSPPvScnpx1RjE4+vES7THFMRuNiq4RAQ2UVCFYBB311sXWX35rTWx7NmjCiATEAEWDfGSFglbCNtBkiQAI4R3iuFyhFxotegIIxyG3zsjLowD1Dve2xTE0L9z2FE/C19+f4jsczcsQ+gTv97SUcODOkxkbpBQ0GWA/Su7E9uUQAJCBZvNzo4y97ct/TPp5Z4Jn2LvasUfj1omv3ZHBrJXciANKN3hpH2tpBMu8NT+9+KqP3P+vzynXGWqMYTOloGDC+YtV65l9f18BX3JGTg2aG7sRDS3rgniFPHi9MthyjEOpdW19nSr2GHwAu55Q56NoNRh6f7+ltj2bw2DyPuwrMvqcYKHMzrLr/HlHF1BWNsLw9wmu9QHlxGZbsPxULwNhnmzqbAPvtHnLWV1VFTT1pe6RLGBHf8XiW73oio1Mnihw8M3CHvTXUvXeOePI4oWxWCJuO6NBt7e4mP49Iuwqkq9azLlhm8fxrVp5Z4NHryw13dLPHBFg7uJeov8hu7SAplkhzWSXPANYoGbNxtSKgSEiDEOgqkG7oYCxbx/raUot5iyxeWWxpTSubyBF5Q7y2HsAUA+L7ns7wvU9ndGyT6MzpkdtvtxCzZkSYvoOjCWOE8lkltorebK/N75fCEYoBaWsn6dLVBi+8YfXJVzzMe8PyujbDCpBvFZka1idxjwHda3rUd5mxARDi2YlnoqMXKAd/HKG7EY/CYJ9tdkByhN2mOtppkpOFK/of0d0WYMp5RrRyHZvr7s/hugdy2pgTnTRWdKdJTqZNdJg8XjC2STAmr5TxVZjK9eKOqLtE3NZBsraNsWoDY9kaQ8vXMda1M3cXGaowhuOEzXq0P8hTXH1vPrrkxrxtaRT1rcL3AN+qULnqw0XgYkgolgjdJaJCQFRu7kBMcSmxNcnNWRmQkU/okc7U2U306DyfH37BBzO0ISva0qg6YYzo+DGiTXlBPqPqe2DnIIWA0NlNvKGDsaaNsb6dqbNAFEZEXJ4fk5Tkjxxhr50jGdcifXesiSX3/b3q5sY30Pt8pQv6dKnlhQ/aMwwXLK0u23QgnAkABSHRopUGbyy3vV4lQjzNnjeZORlXOBJtOuOeGTAUV9VlBlmtSiqxr1Ak7uwmDiPuzbTcdCI7lcurNy18ynj1a1MxA/7GZg4UhEQr1xOWrzWbFaNtwrt718bls9vkPiRKosDhb6nKPhFxeOBNQBGHhyVANzPyfSHt6P0CvvreXO11GBUkjTUbbYxtKFp96GND4VpWiIBEQLUmCoqi93Js73UN1nkaigOW25NUgYasyGFvDfpWu2L7ZJGXxfObfCum7Fl4A4rn+oy4OsL+e4Q0ZYJTl04mhSRUCyN1E+ce2RQ5wl7TI91lquM+4ydxCtP9dCK63gQUIogobusr8KgCNDULH/6WQMKI0p1P1KRPabDJCfDOgwIxfoXukwKI6o1bCJlNRZPeJCEqtmc+8dASrFFNtz4ZjcA5ROk2DLL0V6C5QeQd+wfcl9pFBnAB1hYD3L9NoHhFPKsR5vWpCESE/fYIefepUZ/zu0fF5oM4iYobUaSK7CBTGBEOmhnK9ClR3x16LECKu5vejdXbBAqdjUCBa/rqMhV7v5RPPqwkSczvTlWmlIbooPT0txexWVxu22rX3K3Y91saqHqNlBD0qX45wolvK/HYJhFJeWGNiheoyv63KQ3YiAdmTI3kiFkhI+xb7ZISltoc7qwIFP8pvKAOD/c10FkdMHWy43ceWNruzbS3s3EoCqqZVaTW3iCrXY5wxpFFzTVK39PIYk3qWjoebRWBQhdBQPrnajjh2ccWkRtA6v2IEQaCYVYMPCqZGSaPde5dR5S4ryFL5SBj5FQv29rPt+oMNsA/JcCyvrqoaETYe0Zojto3cKNRqhABkYCcpJZKPVMQEU49oiQTJri+U+otAMFD3pN4smqg0KnYIIK/VmwdzaAPndBNvh2dUiUVJfVNIsD4ZnFnH1vgajqXqtPf0kVb90BuM7zoQr1ESujqq4KtZ0TDsQeWXCkcfWx1KBrVpTRwKkWE9x5TkCkV5qyQBSTAKyaL67ctE7ZB2Tl4BYJr+zLq408Bnf+ubmrIjl5bJaX6o8gBO05w7pzjqpAmBnCqv9o0ZaVqoAAAk/5IQpT6cl5qRJg5I7JnHFkclVIlpXoFCul5J3fruPF9T1YgA0gRSwshLu/byuhLWJyKZyTCNfArKYOEj57azZPHOZcmS6ZUDwb8/ruHcuYxxT7jJgAAD1DQL8bMwboBAwUAxOnFFaWKAyZNcuYTZ3RLFNGoUcBECM6lPq96sxs9q/K593RpJqN9xk3IAq6AxV2BXFLpfSsCJXMmnkaEv1aUKgHhtKOK9oh9Ro9hL5Ia8/VGxYDwnqMLctCsoPJEMgNA9eJK0qQqoAAAh/pdCdDapwdMAc8Dffn9XTSmIU1t6Q+lCSzJUBgBu+0YuY/P6aZKOfDkAVLE80bxx6owUNVBzsFr4vCzSlJFI2DGLpH5zJwuF7qRr4IpwFJr70uCGk7lUhIqlzWQr/9bp7aMqaIeXqAi+i06Hd2JAQUAbEF/IgXMp0pByJAw551Fe8IhxagYjHhW2dNAqCaq+5kjw4BKIeGjp3a7Q/cNTKURd+QDEuJ6exr+WfUZVX0jzkabiH6t0rjteMor6Ksf7OTdpkbRSK+EVE0D9PVglxy1Xym64LRugwqZ2MSAlNAeqn6tmnGL/QYKAHin4zoJcSVVUsEcMGGCmIvO70A+KzISXcYEwDk4VdRWvpam2ddolxB2nuzct87tJM9DZSXWA1T0u9nT8XK/pH6/1QToVyTAskoqmAaEffcK7f/7t06nWt1Yu+GGlF73cK3DTlOZNCByDmjMiXzv39t1h4nOVOpjTT4gRTxoDH7W/3vf3/txGpZpqP+BSrO/ymA59eii/cQZ3dFIdBlX6oCa0uCRCMAM/da5nW6fmaGt5AomBiRCR6T6aToFpUEHCgDYMzBXAvwB1bQhjoguOKPLnnNcISiURhZY0qTI7bfvTki/dE5ndPwRRa+q+fQWcAF9I3Manh2Qw2XAnppIv+wKeK6ivaIAg+hLH+y0Zx5VjIqlVB3fmmRKqXqQhBHpZ9/T6d53QsGiCk2FsoAr4h/eU/LLAd/3AavoZ6HViZ4nIdoqjclWATwGf+v8Dj79qGI0kiSLJnT4KVWhbikQOuin5nTJead1W0RElfauHFicb3y9cFu1JoMKFADInI6n1OmnpBp7pQcs53WYOUcXwmJAw9rAJwBOQC7tRDNkNolz0C+8t8t97KwuhqOKDIYMIA4dTvUjdOLm7YeGFCgAYE/DFRLiBxVzwcpg8S3oW+d3mg+f1B0FEelwnuee2ihDQ5EDjIF889zO6CPlWElFkPSM2In00/6peLTWZ0gkJmyf0G9KEX+jbHVgMQT+0gc67Rff1xkBEDd8G+mRJhCZDx2lgZRtUBASxjSoXHxhu8yZXfCqAQkAwAOkhG/b0/CXJJ4jEaDQRYg2bNCPSxH3UKY6sECIPnxat/3BJ9tdc6MO14zjzUZODJScSwGxNWldKBH23jmMfvPlVjn64JLVgKqS4JQFJMAfvvOUXpTU8ySWZTThQ2jnSM9xJTxVFVgU0IBo9ttK3iVfa9WDZgZhoUQYTqpYOZCaRF8vk1a1bK5qOYG+f3Yh/N3X2njmrpHVKvMGyx6uaxav1k9fdFFyrWoTTcejM7AqCPRMCfA8VTnqUQPCbtMi++svtZlPntUVWsaw6ZSvSiqK2kq3FBq5tPdwDxUDwvgx4r7/ifboG+d12Kacsob9AsmdraTn7Xoeikk+V+J5q/mzsCQQPVMCvFA1WEJCxgNf+N4u79dfanMzp4VRsUoxu109MRqPBoevoC1fXh+vTX4PHhA5ktEuUJwApYB09kGl6M9fb8WJR5Rie6RKFkJZwBVwV2ernj3hFLQnrmMP1sK7r8bOfp6uMz72134kDJCn6Opmd8n1effXO3K2FBL79TvaWt91RFGaG1TCECoSj8oTidUH2WIobM+YMmugtsyijFV94BmfV6wzdrSm25cCwrhmcRfO6ZI5xxStMSDtxyAMygJSwq0doh9oORUbBsUYHcwN6LoBO2YNXckZHKX9EIQUzxXXp+d57kdXNuK51z3rW63Luo1SWLvkq9e1DYUUiRzpMfuXoi+8r4t3mR4Z9EOTIAKQAaSEq9jo+X21G6proABA6xUY2ziG/mByOAul/sUdyFMUCiRX3JZzl96SN+1dzBk/DVyMBI9WKSTsMM65T83pkjOPKhkwuF9ShAFYQEr4BXfrF+lsBIP5zEOiGutc+FGefmg9fA5Sdg/3T7rgtUU2+vnfG/S+ZzOWScmmUw+HJYURgUn1lMOL0YVzunnKDs6gn1KZLABFGEb0Tf9U+cFQPPeQ2pDBDfiksXQxGzRo2M8HtYA46G2PZqJfX5vnhSus8X0Fp27VYUEicb+tvadH0aff04WjDigZKJH2M4ZEPiARVkukn/BOw7VD9fxDfs2CG3CUsfRb9rF3v1UxAuApWtvYXXpzTubenTOd3cy+r2kYos7VrJZGcR86sSDnnFAwjY3CCKhfCaW99kiAR6JAL8icgReHch3b5X51/BM75C39iD18EBp3b+nXQ5eN/VcXWvfraxtw79O+USXybGq/1BMFEcGw6nEHl9wnzuymXadFBhH1S/Xu1SYECsH/rQ/1PyeeiY6hXst2ZcTRjTjXGPpv+JjWX+nSq6sK9IFnfffb6/J4/nXPGJPaL9ubIgc4R7rvbqF88qwuPWLfwICI+s0QN0qR1yTUL3mn47rttabtrrHoP7CT5OhbIHyUDUy/bZeyOlYqkNzwYNb96eY8L1lljOcpTNoGaMjtkFJImL6Dc+e9q1tOP7Jo/Kz2W80CynUkDiIOfyx16zcbz8bK7bm2ulHtw3/iePboO+zjUERxJ5eBAGZDK7u/3ZmTv9+d47VtbHwvNfiHyg4Z1yzy3ncW3AeOL/DYFum3NwuIa0hgAQnxhAT6Te8M3FoPa6yrK6RzkXMNuJCYvsoeJiIYgDpWdicvW2HcZbfm5YZ/ZUxHN3PG07R16SAAJAgJ+ZzKqUcU3YdP6uZpU93A7BAC4AMSYDmr/nD5Uvx+x49X18Vx1AGl9wBuxAwY+i8B/o0NuL/qWC9nMrHBf+ktedz5eIYLQZwOkwImAYBEBN+qzD6o5M59V4H32jVkyADcvWWAIERBFH8oFvQHDe/G0npbc11fmfAGnMiG/ps9HArXf3Ws1+CH6ouvee6PN+X1/md8E0QpYAYEEABhSLBG5cj9Ajn35G7sv2doQCAdQMY3eQAEEMFNLtKL/NPxeL2uve6viv4JWbcDPkagr7GPqQNRx2LAKKCkT79i3V9uyePB53wTREQpYKoHCLPqoW8J3fmndushe4UWRgnhAAz1HjskwFOi+m3vXdvPmzVigNJ7WDdjJwF9FcAF7CGLcAD2C2KDH0L65Mueu/SWnP7red+ELpUwlQByyN6h+/BJ3Th8VmjYDhAg3GuHLFWh/zVOfl9tN/kUKP0HzCEO9F+G8S4wMCD7ZSNg5ImXPLns1hz96wWfUwmzuQ1ijerBM0P3oZO6ccQ+ZYBEA/Bk9RjqITqg+A0X9Cf0bqwYTnsybK9EeCPmsKH/ZA8HDMSd3HuANpYwT8333KW35PDQ8z6Ho9SG2cRI18PfGkQfPLGAQ/YKLXsDBAjKAIngoLgqKuj3M+/GC8Nxb4b1VdDrkXcGHyWiL3MG0xGg327JzSSMiwFzxe05ffB53xRLxP4ocCv3uHmzGZUjZgXu304s0EEzQwMzMID0GuoKiMOdTPpdOhn3Duc9GhFXoJw79nlmfAIeWgZs8PeqZNAXXvOiy2/P0b1PZbi7DJiRFrjsyehtyKkcc0BJPnhCAbNmRAZcA0AsgLgh9tOi+j37KK6hi4Z/T4ARdfTF6zDT8+mrTDgHHrI1ASZOsNR5r3vuqruyeucTceByJADGSVwXMrZJ3PGHlOR9swu0x/TIAIgBMpCLZNDTS2uBQn+8KsKlOw4TQ33UAaWHgutxiPHo61Cczh54IB6yjRxSAYK+tti6K+/M6e2PZbi1k81wLN+NHBA5wqSxzr3r8JK859gCT5viGNr/hMXe/enxZJWwSlV/3tmF37ScjfUj7U6NaO07vB6z2aP/x4TZYADhwJtqkwVAqktWGDf37pze+FCW17Wz8Wz9J1+G5WzenXeI5Kx3FOW0t5d44gRn4GhATpAtANIG4HelSH+RPx2LR+pdGvF+nf/6L/B/HowzyNBXjcXbgIG5lDdTMYxi+Urjrn0gK/+8P8sr15kYMHWU3q+I1SsodOb00L332KIef2jJjGkRRlQDQDa6ershuIxD/Qmdifkj/R6NGgeozoXvcpgDpq8YHwdA+l8wtjXArFlr3D8fyMq192d5yWpjrFFsz3qYTWMg++8euvcdV9Sj9y+ZbE55IMmKWwFICYp/RKIXZ07FM6Pl/oy60JrORc414hwi+jxb7FMzYMrZyhtaWW54MCtX35OlRSstD3UBmZRdvLmMyhH7BPL+2QUcsnfI7CmjhpZKcflCbyzkOhfpD+o5JysFStKAuQ0NzuGDRPQ5tnhLUoDp7GB38yMZ+dudOX5tqWVmDGqJco8Ha0yjuNkHleTsdxbpLbvW5uLdAiAC4CYX6cX+aXhgtN6XUZ/dtOY6NI21+AAxfYY9vBUCIKrB6C8DpquL5bZHMu7vd2dp/hJrnCSbHtPjwdphrHOnHF6Sdx9TpOlTIwMduIt3U4Aggghwszj9sXcq7hnt9yRNAyzTqrloHN/A7yfST7PFfrG7qHbABEWSx+b5bu7dWSSRgBlGBBHozpMjd9Y7inrqEbV7sN4EEMUtIvqjFCApULZJi+ciNzWHOcbS52FwcM2A6cknc6RPvOy5v9yawyMv+lwK+pceE8T1HrrXtNC9d3YRJxxaoqbmcrmt1AiQ2Eh3UNwkoj9NAZICpWp65WfI7Lo7TmWizzLjaJgyYLR2wDy3wEaX357DA89lTFc3sS3HYrYETXkCLphVD9gzjN4/u4Cj9w9MpkYPVq/E8wAJEQC41gX6f/4ZeCg9+RQoAzP658JEeZzETJ9iwgnwYAaaGtO74eV8sgVLrLvlkYze+0yGl642VCwRb/q2WV9l3xmhfPiUgh65b2Bq9WD1AiQOFHYBuMY5/YV/Gh5LTzoFSmIU3IS3G6LPADidM8gNNFu5d+MtAFaUukneWG51wVKjqzYYFQUmtgj23jmi3XeKjPFr82ABm+VibRDgKlH9VeZdeD491RQogydlbsa+QvRxKN7HPsYPtB5mM7XMxKDZjIQAV9vkYbLl9w6wXBR/CUp6SW4OXktPMQXKkFH31djZz/K5YD3XeNglzhsZuOGf2KFSWVoRICHmK/QSI7icTt2+TeRSoIxyap2LcY2NeA8RXcCEQ2o1/GsCSNz6B6J4WFV/Y0JcS9uhV28KlJS2rZL9Fl40Dcez0scBnMgZZGpVy6q2P+KuJkXEMZDfPvgE7jr2IkTpqaRAqWsq3Yj9LdN5AM5mH5PhUFPEf5vOgNj+WCHA3MjpnzKn4dl091OgDD8pcyMmO+b3kup5bHAAbFktG6i3rDySDQI4h2dA9CfjZG5qf6RAGRmAmQs/asBsJjofwInsoxGu+kTMTdSrLlXcrqp/sIw76RSU0t1NgTIiqXgdZnoZ+gAU57DFHqCtG/+9+VcKuBCvEeHKMNIrsqfj5XQXU6CMGipnLp8Epg8TcAxbNCIqn4oBJEIHFPeq6mWtG3DbhA+hPd21FCij2/i/DgewR+daxgdE4UC4LAr0sswZeC7dne1P/z83TogtlL0KKwAAAABJRU5ErkJggg=='},
+    {name:'Salesforce', h:34, src:'data:image/png;base64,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'}
+  ],
+
+  hero: {
+    kicker: 'An executive conversation for UPS leadership',
+    title: 'From an intelligent network to an intelligent growth engine.',
+    lede: 'UPS has invested in automating its network and building higher-value logistics. The next opportunity is to bring that same intelligence to the commercial engine: how UPS understands customers, finds demand, wins new business and grows every relationship.',
+    askLabel: 'Start here',
+    ask: 'UPS is applying AI and automation to its physical network. What if it applied the same intelligence to how it understands customers, acquires profitable business and delivers a consistent experience in every market?',
+    flow: [
+      {k:'K', label:'01 · Know',  text:'Understand customers, unify intelligence, influence AI-driven discovery', go:'marketecture', button:'Listen Labs · Palmata · Data 360'},
+      {k:'G', label:'02 · Grow',  text:'Acquire better customers, convert digital demand, deepen relationships', go:'usecases', button:'Marketing Cloud · Personalization · Qualified'},
+      {k:'S', label:'03 · Scale', text:'Deliver and optimize differentiated experiences globally', go:'outcomes', button:'Contentful · Marketing Intelligence'}
+    ],
+    result: {title:'Intelligent customer growth', text:'Revenue per customer, lower acquisition cost, higher lifetime value, qualified pipeline, marketing ROI'}
+  },
+
+  // Chapter 1
+  imperatives: {
+    label: 'Chapter 1',
+    title: 'UPS’s six business imperatives',
+    intro: 'UPS is transforming its operating model, improving profitability and positioning for higher-quality growth. Pick an imperative to see the executive objective and the Salesforce opportunity behind it.',
+    stats: [
+      {n:'>50%', text:'Planned reduction of Amazon volume versus 2024 levels, completed'},
+      {n:'>30%', text:'SMB share of total U.S. volume in 2025'},
+      {n:'6', text:'Business imperatives, one connected growth story'}
+    ],
+    panelLabels: {doing:'What UPS is doing', objective:'Executive objective', opportunity:'Where Salesforce can help'},
+    goals: [
+      {t:'Improve revenue quality and profitability',
+       what:'Shift from low-margin, high-volume business to higher-yielding customers and shipments. Improve revenue per package and margins, and optimize customer and channel mix.',
+       obj:'Grow earnings and margins, not just shipment volume.',
+       sf:'Customer profitability analytics, segmentation and next-best-action. Data 360 unifies shipment, revenue and engagement data so UPS can see which relationships deserve more investment.',
+       tags:['Data 360','Marketing Intelligence','Hightouch']},
+      {t:'Modernize and automate the global network',
+       what:'Execute Network of the Future: automate sorting facilities, use AI, RFID and predictive intelligence for visibility, and optimize routing, capacity and labor productivity.',
+       obj:'Build a more automated, intelligent and cost-efficient logistics network.',
+       sf:'AI, predictive analytics and operational intelligence. Databricks remains the enterprise data and AI foundation, and Data 360 connects relevant signals to customer-facing workflows.',
+       tags:['Databricks','Data 360']},
+      {t:'Accelerate healthcare and specialized logistics',
+       what:'Expand healthcare and cold-chain capabilities, grow temperature-sensitive and time-critical shipments, and leverage acquisitions such as Andlauer Healthcare Group.',
+       obj:'Become a leading provider of complex, high-value healthcare logistics.',
+       sf:'Industry-specific customer data, visibility and engagement. Listen Labs, Palmata and Qualified help UPS understand, be found by, and convert healthcare decision-makers.',
+       tags:['Listen Labs','Palmata','Qualified']},
+      {t:'Expand SMB and B2B market share',
+       what:'Increase penetration of small and medium-sized businesses, grow enterprise B2B relationships, simplify shipping and integrate with digital commerce platforms.',
+       obj:'Diversify the customer portfolio and capture higher-value commercial shipping.',
+       sf:'Digital commerce, marketing automation and personalized experiences. Marketing Cloud and Personalization run lifecycle programs, and Qualified turns website traffic into sales conversations.',
+       tags:['Marketing Cloud','Personalization','Qualified']},
+      {t:'Grow international and global supply chain capability',
+       what:'Grow international package and logistics, improve cross-border shipping and customs brokerage, and offer integrated freight, distribution and fulfillment.',
+       obj:'Capture growth in global commerce and become a more strategic supply chain partner.',
+       sf:'Globally consistent intelligence with locally relevant experiences. Contentful localizes content once for every market, and Gradial coordinates the work across regions.',
+       tags:['Contentful','Gradial','Data 360']},
+      {t:'Transform the customer experience through technology',
+       what:'Reduce friction, improve shipment visibility and predictive exception management, personalize experiences and use AI and data in decision-making.',
+       obj:'Differentiate UPS through speed, ease, reliability and intelligent customer service.',
+       sf:'Unified customer profiles, journey orchestration and AI-driven service. Data 360 gives Drive and CEC the same customer context that marketing uses.',
+       tags:['Data 360','Marketing Cloud','CEC (Service Cloud)']}
+    ]
+  },
+
+  // Chapter 2
+  capabilities: {
+    label: 'Chapter 2',
+    title: 'Eleven capabilities, one connected system',
+    intro: 'Together they help UPS listen, discover, unify, orchestrate, engage, convert, deliver and measure. Databricks and Hightouch are UPS’s existing data and segmentation investments, and Gradial orchestrates the marketing work. Select a capability.',
+    callout: 'These are complementary capabilities, not eleven separate products. Databricks stays the enterprise data foundation, Data 360 provides shared customer context, Hightouch handles selected segmentation, and Gradial orchestrates the work across all of it.',
+    pillarNames: {K:'Know the customer', G:'Grow with intelligence', S:'Scale experiences'},
+    labels: {does:'What it does for UPS', opp:'UPS opportunity', msg:'The vision'},
+    items: [
+      {n:'Listen Labs', k:'Customer research', p:'K',
+       does:'AI-led qualitative research at scale. Thousands of interviews reveal why SMBs choose UPS or a competitor, unmet needs in healthcare, enterprise and international, and reactions to new services and pricing, including simulated responses before launch.',
+       opp:'A continuous customer listening engine that finds growth opportunities, retention risks and pricing or experience improvements.',
+       msg:'What if UPS could understand not just what customers do, but why, and act on it before competitors do?'},
+      {n:'Palmata', k:'AI discoverability', p:'K',
+       does:'Shows how ChatGPT, Gemini and other AI answer engines describe UPS, whether it is recommended for use cases like pharma cold chain or growing-business shipping, which competitors appear instead, and what content gaps to close.',
+       opp:'Protect and expand UPS’s position in the AI-driven buying journey, especially in healthcare and SMB.',
+       msg:'UPS needs to be accurately represented and recommended in AI answers, not only visible in traditional search.'},
+      {n:'Data 360', k:'Intelligence foundation', p:'K',
+       does:'Connects shipment, billing, digital, sales, marketing and service data into unified customer and account profiles with identity resolution, segmentation and activation. It connects operational data to commercial intelligence without replacing operational systems.',
+       opp:'Move from fragmented information to a complete view of each business relationship: who has growth potential, who is at risk, and which services fit.',
+       msg:'Every commercial decision informed by a complete, current understanding of the customer.'},
+      {n:'Databricks', k:'Enterprise data & AI', p:'K',
+       does:'UPS’s enterprise data and AI foundation. It holds governed customer, shipment, account and product data and the predictive models, such as shipment-volume trends and propensity to buy international services. Data 360 can access appropriate data through zero-copy federation.',
+       opp:'Keep data where it belongs while making its intelligence usable by marketing, sales and service, with no wholesale migration.',
+       msg:'UPS does not need to move its data or replace its investments. It needs to unlock more value from them.'},
+      {n:'Hightouch', k:'Composable CDP & segmentation', p:'G',
+       does:'A composable CDP that queries Databricks directly to build and activate selected audiences, such as high-potential SMBs similar to a fast-growing customer, without a separate customer data store.',
+       opp:'Give marketers a friendly way to build warehouse-native audiences for designated use cases, alongside Data 360.',
+       msg:'Hightouch and Data 360 complement each other. They are not two competing enterprise CDPs.'},
+      {n:'Gradial', k:'Agentic marketing orchestration', p:'S',
+       does:'The overall marketing orchestration layer. It coordinates campaign briefs, content production, approvals, QA, localization and publishing across Contentful, Marketing Cloud, Personalization and the digital channels, with governance built in.',
+       opp:'Replace manual handoffs, tickets and repeated work across markets with reusable, governed workflows. Salesforce-native automation and APIs still handle Drive and CEC transactions.',
+       msg:'UPS has best-of-breed platforms. Gradial is the intelligent layer that coordinates the work across them, without becoming another database or replacing execution.'},
+      {n:'Marketing Cloud', k:'Campaigns & journeys', p:'G',
+       does:'Cross-channel campaigns and lifecycle journeys: SMB onboarding, cross-sell for higher-value services, retention programs triggered by declining activity, healthcare education.',
+       opp:'Increase revenue per customer, improve retention and grow share of wallet.',
+       msg:'Every customer should feel UPS understands their business individually.'},
+      {n:'Personalization', k:'Individualized experiences', p:'G',
+       does:'Works with Data 360 to deliver ML-driven or rules-based recommendations, offers and content on the website and other channels.',
+       opp:'When Data 360 spots a fast-growing SMB, Personalization recognizes the moment and Marketing Cloud follows through with the right message.',
+       msg:'The right offer, for the right customer, at the right moment.'},
+      {n:'Qualified', k:'AI-powered conversion', p:'G',
+       does:'Piper, the AI SDR, engages website visitors in real time, qualifies needs with approved context, routes to the right team and books meetings.',
+       opp:'A healthcare company researching temperature-controlled logistics on UPS.com is engaged, qualified and connected to the healthcare sales team.',
+       msg:'UPS should never miss a high-value opportunity because a prospect could not reach the right person at the right time.'},
+      {n:'Contentful', k:'Digital content & experiences', p:'S',
+       does:'A composable content layer: create once, reuse everywhere, localize for global markets, tailor to segments, and structure content so AI agents can retrieve approved information.',
+       opp:'Faster digital experience innovation with consistent global messaging and room for local flexibility.',
+       msg:'The right experience, in the right language, in every market, without a separate content operation for every channel.'},
+      {n:'Marketing Intelligence', k:'Measurement & optimization', p:'S',
+       does:'Cross-channel attribution, funnel analysis and AI-supported campaign insight. Shows which campaigns and channels generate high-value customers, qualified pipeline and incremental revenue.',
+       opp:'Connect marketing investment to business outcomes and make customer acquisition more economically efficient.',
+       msg:'Marketing should be accountable for profitable customer growth, not just impressions and clicks.'}
+    ]
+  },
+
+  // Chapter 3
+  journey: {
+    label: 'Chapter 3',
+    title: 'Walk a customer through the closed loop',
+    intro: 'Choose a UPS customer, then step through six moments from listening to measuring. Each moment shows which capabilities do the work and what the customer experiences.',
+    labels: {signals:'Signals in the unified profile', moment:'Moment', story:'What this customer experiences', prev:'Previous', next:'Next moment'},
+    laneNames: {K:'Know', G:'Grow', S:'Scale'},
+    stages: [
+      {n:'Listen', q:'Do we understand what customers need, and how they find us?',
+       lanes:[['K','Listen Labs','Interviews uncover unmet needs and buying barriers, and why customers pick UPS or a competitor.'],
+              ['K','Palmata','Shows how AI answer engines describe UPS and where competitors are recommended instead.'],
+              ['S','Gradial','Turns insight into campaign briefs and coordinates the follow-up work across teams.']]},
+      {n:'Identify', q:'Which accounts have the most potential, and which are at risk?',
+       lanes:[['K','Databricks','Enterprise data and models predict volume trends and propensity.'],
+              ['G','Hightouch','Builds warehouse-native audiences of similar high-potential customers.'],
+              ['K','Data 360','Adds digital, marketing, sales and service context into one unified profile.']]},
+      {n:'Attract', q:'Does the right content reach the right customer?',
+       lanes:[['S','Contentful','Delivers segment-specific, localized content and digital experiences.'],
+              ['G','Marketing Cloud','Runs personalized campaigns and journeys.'],
+              ['S','Gradial','Coordinates briefs, production, approvals, QA and publishing.']]},
+      {n:'Convert', q:'Can interest become a qualified conversation right away?',
+       lanes:[['G','Qualified','Engages the visitor, qualifies needs and books a meeting.'],
+              ['G','Personalization','Tailors the website experience to who is visiting and what they need.'],
+              ['G','Drive (Sales Cloud)','Receives the opportunity with profile, campaign history, expressed needs and next best action.']]},
+      {n:'Serve', q:'Does every interaction reflect everything UPS knows?',
+       lanes:[['S','CEC (Service Cloud)','Captures cases and resolution history, and sees the same customer context as sales and marketing.'],
+              ['K','Data 360','Shares service signals back to the profile so risk is spotted early.'],
+              ['S','Gradial','Coordinates approved marketing and communication workflows around the issue.']]},
+      {n:'Grow & measure', q:'What worked, and where should the next dollar go?',
+       lanes:[['G','Marketing Cloud + Personalization','Run expansion and retention journeys based on what was learned.'],
+              ['S','Marketing Intelligence','Attributes pipeline and revenue to campaigns, channels and journeys.'],
+              ['K','Databricks','Retrains models with sales and service outcomes to sharpen the next cycle.']]}
+    ],
+    personas: [
+      {n:'Growing SMB needing international shipping',
+       signals:['Rising shipment volume','Web visits on international','Small-business segment','Email engagement up'],
+       stories:[
+        'An AI assistant is asked for the best carrier for a growing business expanding abroad. Palmata shows whether UPS is recommended, and Listen Labs explains what SMBs weigh.',
+        'Databricks predicts international shipping potential. Hightouch builds an audience of similar SMBs, and Data 360 adds website and campaign history.',
+        'The SMB sees a localized international shipping guide on the website and a relevant email, built from reusable content.',
+        'Piper engages the visitor on UPS.com, qualifies the need and books a meeting. Drive receives the opportunity with full context.',
+        'Service history with the account is already in the profile, so the sales rep and service team speak with one voice.',
+        'Marketing Intelligence shows the campaign’s influence on pipeline. Outcomes flow back to improve targeting and future campaigns.']},
+      {n:'Healthcare company researching cold chain',
+       signals:['Pharma and life sciences','Temperature-controlled interest','Enterprise segment','High-intent page views'],
+       stories:[
+        'Listen Labs interviews healthcare decision-makers about supply chain pain. Palmata checks how AI describes UPS for pharma cold chain.',
+        'Databricks scores healthcare account potential. Data 360 connects account, commercial and engagement data.',
+        'Industry-specific educational content is published through Contentful. Marketing Cloud and Personalization tailor it to segment and buying stage.',
+        'Qualified recognizes high intent on a cold-chain page, qualifies requirements and routes to the healthcare sales team in Drive.',
+        'CEC receives the campaign and customer context so support interactions stay consistent after the sale.',
+        'Pipeline, conversion and campaign contribution are measured. Findings shape the next healthcare campaign.']},
+      {n:'Enterprise customer with recurring service issues',
+       signals:['Recurring shipping issues','Declining volume trend','Open service cases','High account value'],
+       stories:[
+        'Listen Labs investigates broader pain points to see if the issue is systemic, not just one account.',
+        'Service signals reach Data 360 and Databricks, which flag reduced volume and retention risk against account value.',
+        'Promotional messages are held back while the issue is open. Approved, contextual communications are queued instead.',
+        'Drive alerts the account team with the profile, service history and recommended next action.',
+        'CEC coordinates follow-up and resolution with the same context. The customer does not repeat the story.',
+        'Retention outcomes feed back into models and measurement, improving how risk is spotted next time.']}
+    ]
+  },
+
+  // Chapter 4: the marketecture
+  mkt: {
+    label: 'Chapter 4',
+    title: 'The marketecture',
+    intro: 'One connected, composable ecosystem. Gradial orchestrates the marketing work, Data 360 is the shared foundation under Marketing Cloud, Drive and CEC, and Databricks and Hightouch stay in place. Click any block, or switch lens.',
+    banner: {t:'Intelligent customer growth', s:'Acquire • Engage • Convert • Retain • Grow'},
+    layers: {
+      intel:'Customer & market intelligence',
+      orch:'Marketing orchestration',
+      engage:'Composable engagement & experience',
+      groupMkt:'Marketing',
+      groupSales:'Sales',
+      groupService:'Service',
+      data:'Shared customer data, identity and activation across all three clouds',
+      foundation:'Enterprise data & AI foundation'
+    },
+    strip: {t:'Composable by design', s:'Open integrations • Shared intelligence • Best-of-breed capabilities • No forced rip-and-replace'},
+    note: 'Conceptual marketecture. It does not represent deployed integrations or final system-of-record boundaries.',
+    lensLabel: 'Lens',
+    lenses: [
+      {id:'all', label:'Full picture'},
+      {id:'sd',  label:'Sales & service integration',
+       title:'Drive and CEC are first-class participants, not downstream recipients',
+       items:['Drive receives qualified opportunities with the customer profile, campaign history, expressed needs and a recommended next action.',
+              'CEC service signals flow into the shared profile, so retention risk is spotted earlier and marketing stays relevant and well-timed.',
+              'Marketing, sales and service work from the same Data 360 customer context.',
+              'Visibility into marketing influence on pipeline, and a consistent experience across the lifecycle.'],
+       lit:['drive','cec','d360','qual','mc','mi']},
+      {id:'comp', label:'Composability',
+       title:'Use the right capability for the right job, and keep what UPS has already built',
+       items:['Databricks stays the enterprise analytical source of truth. Data 360 can access appropriate data through zero-copy federation, not wholesale migration.',
+              'Hightouch handles designated warehouse-native audiences. Data 360 provides Salesforce customer context. They complement, not compete.',
+              'Gradial orchestrates the work. Marketing Cloud, Contentful, Personalization and Qualified execute.',
+              'Drive and CEC stay the systems of engagement. New tools, models or channels can be added without redesigning the whole.'],
+       lit:['dbx','ht','d360','gradial']}
+    ],
+    blocks: {
+      listen:{n:'Listen Labs', s:'Customer insight & unmet needs', c:'K', layer:'Intelligence',
+        role:'Qualitative customer insight at scale.',
+        owns:'Voice of customer, unmet needs, friction and demand signals.', not:'It does not run campaigns or hold customer records. It feeds insight to strategy and execution.'},
+      palmata:{n:'Palmata', s:'AI discovery & brand visibility', c:'K', layer:'Intelligence',
+        role:'AI search and answer-engine visibility.',
+        owns:'How UPS is described and recommended by AI answer engines, competitor presence and content gaps.', not:'It is not a personalization engine. It works on discovery and consideration.'},
+      mi:{n:'Marketing Intelligence', s:'Measurement & optimization', c:'S', layer:'Intelligence',
+        role:'Marketing measurement and optimization.',
+        owns:'Attribution, funnel analysis, performance and ROI across campaigns and channels.', not:'It does not own customer profiles. It reads performance from the connected ecosystem.'},
+      gradial:{n:'Gradial · Agentic marketing orchestration', s:'Intelligent workflows • Campaign coordination • Content operations • Governance • Approvals', c:'G', layer:'Orchestration',
+        role:'The overall marketing orchestration layer. It coordinates briefs, content production, approvals, QA, localization and publishing across the ecosystem.',
+        owns:'Marketing workflows, agents, governance, approvals and coordination of execution.', not:'It does not become another customer database or replace Marketing Cloud, Drive or CEC. Salesforce-native automation and APIs handle CRM transactions.'},
+      mc:{n:'Marketing Cloud', s:'Campaigns & journeys', c:'G', layer:'Engagement',
+        role:'Executes customer campaigns, messaging and lifecycle journeys.',
+        owns:'Journey execution and communications.', not:'Gradial coordinates the work around it, so there is no second orchestration engine for customer journeys.'},
+      pers:{n:'Personalization', s:'Individualized experiences', c:'G', layer:'Engagement',
+        role:'Real-time or contextual offers, content and recommendations.',
+        owns:'Individualized web and channel experiences.', not:'It relies on Data 360 for customer context.'},
+      cf:{n:'Contentful', s:'Digital content & experiences', c:'S', layer:'Engagement',
+        role:'Structured, localized content and digital delivery.',
+        owns:'Content models, reuse, localization and AI-retrievable approved content.', not:'It does not decide who sees what. Personalization and journeys do.'},
+      qual:{n:'Qualified', s:'AI-powered conversion', c:'G', layer:'Engagement',
+        role:'AI-led engagement and qualification of website visitors.',
+        owns:'Real-time engagement, lead qualification and meeting booking, routing qualified opportunities into Drive.', not:'It does not own the ongoing opportunity. Drive does.'},
+      drive:{n:'Drive', s:'Sales Cloud · Accounts • Opportunities • Pipeline', c:'G', layer:'Sales execution',
+        role:'The sales system of engagement.',
+        owns:'Accounts, opportunities, pipeline and sales activity, enriched with marketing and service context.', not:'Marketing becomes an extension of the sales organization rather than a separate lead-delivery function.'},
+      cec:{n:'CEC', s:'Service Cloud · Cases • Support • Resolution', c:'S', layer:'Service execution',
+        role:'The service system of engagement.',
+        owns:'Cases, service workflows and resolution, with shared context from sales and marketing.', not:'Every service interaction becomes a source of intelligence and a chance to strengthen the relationship.'},
+      d360:{n:'Data 360 · Unified customer data & activation', s:'Unified profiles • Identity resolution • Customer context • Insights • Activation', c:'K', layer:'Data foundation',
+        role:'The shared foundation under Marketing Cloud, Drive and CEC, with three upward connections.',
+        owns:'Unified customer context, identity, calculated insights and Salesforce activation.', not:'It does not replace Databricks or operational systems. It connects data to Salesforce applications and workflows.'},
+      dbx:{n:'Databricks', s:'Enterprise data & AI', c:'K', layer:'Foundation',
+        role:'The enterprise data and AI foundation.',
+        owns:'Governed enterprise data, models and predictive intelligence.', not:'Data stays where it belongs. No wholesale migration.'},
+      ht:{n:'Hightouch', s:'Composable CDP & segmentation', c:'G', layer:'Foundation',
+        role:'A composable CDP for selected use cases.',
+        owns:'Warehouse-native segmentation and audience activation directly on Databricks.', not:'It complements Data 360 rather than competing as a second enterprise CDP.'}
+    },
+    panelLabels: {role:'Role', owns:'What it owns', not:'Boundary'},
+    compTitle: 'Six composability benefits',
+    compIntro: 'UPS does not need to consolidate every capability into one vendor. It needs its existing investments to work together.',
+    comp: [
+      {t:'Preserve Databricks as the data foundation', b:'Customer and operational data stays in Databricks. Data 360 accesses appropriate data through supported zero-copy federation.', v:'Avoid duplication, protect investment, reduce integration complexity.'},
+      {t:'Use the right CDP capability for the right use case', b:'Hightouch serves selected segmentation and activation on Databricks. Data 360 provides unified Salesforce customer context.', v:'No forcing all segmentation into one platform.'},
+      {t:'Separate orchestration from execution', b:'Gradial coordinates marketing work while Marketing Cloud, Contentful, Personalization and Qualified do their specialized jobs.', v:'Best-of-breed capability without another monolith.'},
+      {t:'Integrate into existing sales and service investments', b:'Drive and CEC remain where sales and service work. APIs, events, Flow and MuleSoft connect context and processes.', v:'Extend CRM investment, no forced new workflows.'},
+      {t:'Enable modular innovation', b:'New AI models, research tools, content platforms, channels or engagement capabilities can be introduced without redesigning the architecture.', v:'Faster innovation, lower dependency, more flexibility.'},
+      {t:'Maintain enterprise governance', b:'Databricks, Salesforce and Gradial each contribute controls across data, identity, access, workflows, brand standards and approvals.', v:'Scale AI and automation without losing control.'}
+    ]
+  },
+
+  // Chapter 5
+  dc: {
+    label: 'Chapter 5',
+    title: 'Sales and service in the loop',
+    intro: 'Most marketing architectures stop at campaigns and leads. Here, Drive and CEC are first-class participants, so intelligence flows to where revenue is generated and loyalty is earned.',
+    labels: {example:'Example flow', benefits:'Strategic benefits', position:'Key positioning'},
+    tabs: [
+      {id:'drive', n:'Drive · Sales Cloud', head:'Marketing → Sales → Revenue',
+       steps:['Databricks identifies rising shipment volumes at an SMB and predicts international potential.',
+              'Hightouch builds an audience of similar high-potential SMBs.',
+              'Data 360 enriches the context with digital interactions and Salesforce activity.',
+              'Marketing Cloud delivers a personalized international shipping campaign.',
+              'Qualified spots a high-intent prospect and books a meeting.',
+              'Drive receives the opportunity, profile, campaign history, expressed needs and recommended next action.',
+              'Sales outcomes flow back to improve targeting and future campaigns.'],
+       benefits:['Higher-quality pipeline, not just more leads','Sales prioritization by propensity and potential value','Visibility into marketing influence on pipeline and revenue','Coordinated account-based marketing and sales engagement','Better cross-sell and upsell across UPS services'],
+       pos:'Marketing becomes an extension of the sales organization, not a separate demand-generation function.'},
+      {id:'cec', n:'CEC · Service Cloud', head:'Service → Intelligence → Retention',
+       steps:['CEC captures recurring shipping issues, interactions and resolution history for an enterprise customer.',
+              'Relevant service signals are shared with Data 360 and, where appropriate, Databricks.',
+              'Data 360 connects service history with account value, shipping activity and marketing engagement.',
+              'Listen Labs investigates broader pain points and systemic experience issues.',
+              'The system flags customers at risk of reduced volume.',
+              'Gradial coordinates the right marketing and communication workflows, and Marketing Cloud delivers approved, contextual messages.',
+              'CEC gives the service team the same context. Outcomes feed back into retention models.'],
+       benefits:['Earlier identification of retention risk','More proactive customer engagement','Better coordination between marketing and service','Fewer irrelevant or badly timed marketing messages','Improved retention and lifetime value'],
+       pos:'Every service interaction becomes an opportunity to strengthen the relationship, not just resolve an issue.'}
+    ]
+  },
+
+  // Chapter 6
+  usecases: {
+    label: 'Chapter 6',
+    title: 'Three transformational use cases',
+    intro: 'The strongest story is not product by product. It is how the capabilities work together on important business problems. Open any of them.',
+    impactLabel: 'Business impact:',
+    items: [
+      {t:'Win the next generation of SMB customers', sub:'Growth and revenue expansion', impact:'More qualified SMB acquisition, better conversion, higher lifetime value and revenue per customer.',
+       c:[['K','Listen Labs','Identifies unmet needs and buying barriers among SMBs.'],
+          ['K','Palmata','Finds where UPS is underrepresented in AI-driven business recommendations.'],
+          ['K','Data 360','Identifies high-potential prospects and customers with expansion opportunity.'],
+          ['S','Contentful','Delivers relevant, segment-specific digital experiences.'],
+          ['G','Qualified','Engages prospects and converts interest into sales conversations.'],
+          ['G','Marketing Cloud + Personalization','Nurture prospects and expand existing relationships.'],
+          ['S','Marketing Intelligence','Measures which activities produce profitable acquisition.']]},
+      {t:'Accelerate healthcare logistics growth', sub:'Higher-value market expansion', impact:'Faster healthcare acquisition, stronger differentiation, deeper enterprise relationships and growth in higher-value services.',
+       c:[['K','Listen Labs','Interviews healthcare decision-makers about supply chain challenges.'],
+          ['K','Palmata','Monitors UPS positioning in AI-driven healthcare logistics research.'],
+          ['K','Data 360','Connects healthcare account, commercial and engagement data.'],
+          ['S','Contentful','Delivers industry-specific experiences and educational content.'],
+          ['G','Qualified','Engages healthcare prospects researching specialized logistics.'],
+          ['G','Marketing Cloud + Personalization','Targets engagement by segment, need and buying stage.'],
+          ['S','Marketing Intelligence','Measures pipeline, conversion and campaign contribution.']]},
+      {t:'Transform the global customer experience', sub:'Operational leverage from the new global operating model', impact:'Greater consistency, faster execution, better engagement and more efficient global marketing operations.',
+       c:[['K','Data 360','Creates a consistent intelligence foundation across business units and geographies.'],
+          ['K','Listen Labs','Captures feedback across markets and languages.'],
+          ['K','Palmata','Monitors global AI brand visibility and competitive position.'],
+          ['S','Contentful','Enables reusable, localized content and experiences.'],
+          ['G','Marketing Cloud','Coordinates journeys across geographies and channels.'],
+          ['G','Personalization + Qualified','Adapt interactions to each customer and capture and qualify digital demand.'],
+          ['S','Marketing Intelligence','Measures performance across markets, segments and channels.']]}
+    ]
+  },
+
+  // Chapter 7
+  outcomes: {
+    label: 'Chapter 7',
+    title: 'Driving Measurable Outcomes',
+    intro: 'Six executive KPIs. Select up to three that matter most to your team, and the page suggests where to start.',
+    pick: {
+      label:'Your starting point',
+      emptyTitle:'Select the KPIs your team cares about most.',
+      emptyText:'Up to three. The suggested use cases appear here.',
+      titleMany:'Begin with these use cases',
+      titleOne:'Begin with this use case',
+      chosen:'Chosen KPIs:'
+    },
+    // uc = index of use case in chapter 6; e = pillars that move it
+    kpis: [
+      {t:'Revenue per customer', m:'Cross-sell, upsell and personalized recommendations.', e:['K','G'], uc:[0,1]},
+      {t:'Customer acquisition cost', m:'Better targeting, digital conversion and marketing optimization.', e:['K','G','S'], uc:[0]},
+      {t:'Customer lifetime value', m:'Retention, lifecycle engagement and predictive intelligence.', e:['K','G'], uc:[0,2]},
+      {t:'Qualified pipeline', m:'AI-powered digital engagement and lead qualification.', e:['G'], uc:[1,0]},
+      {t:'Marketing ROI', m:'Attribution, measurement and investment optimization.', e:['S'], uc:[2]},
+      {t:'Total cost of ownership', m:'Reduce total cost of ownership through technology consolidation: fewer overlapping tools, a shared data foundation and reusable workflows.', e:['K','S'], uc:[2]}
+    ],
+    supporting: ['SMB and healthcare acquisition','Share of wallet','Digital-to-sales conversion','Customer retention','Time to launch campaigns and market experiences','AI-driven brand recommendation share'],
+    supportLabel: 'Supporting measures'
+  },
+
+  closing: {
+    kicker: 'The opportunity',
+    title: 'One connected, composable growth ecosystem for UPS.',
+    body: 'Transforming UPS into a more intelligent, automated and customer-centric logistics enterprise: profitable growth through differentiated services, deeper customer relationships and enterprise-wide operational intelligence. UPS does not need another marketing platform story. It needs a profitable growth story.',
+    fine: 'This page is a conceptual illustration of a connected, composable architecture. It does not represent deployed integrations or final system-of-record boundaries. The measures shown are proposed, not guaranteed outcomes.'
+  }
+};
+</script>
+
+<!-- =====================================================================
+     PAGE LOGIC (no need to edit below this line to change wording)
+     ===================================================================== -->
+<script>
+(function(){
+var C=CONTENT;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function get(path){return path.split('.').reduce(function(o,k){return o==null?o:o[k]},C)}
+
+[].forEach.call(document.querySelectorAll('[data-c]'),function(n){var v=get(n.getAttribute('data-c'));if(v!=null)n.textContent=v});
+document.title=C.brand;
+$('logos').innerHTML=(C.logos||[]).map(function(l){
+  if(l.text)return '<span class="chip-logo '+esc(l.cls||'')+'">'+esc(l.name)+'</span>';
+  return '<span class="chip-logo">'+(l.src?'<img alt="'+esc(l.name)+'" style="--h:'+(l.h||34)+'px" src="'+esc(l.src)+'" onerror="this.parentNode.textContent=this.alt">':esc(l.name))+'</span>'}).join('');
+$('nav').innerHTML=C.nav.map(function(x){return '<a href="#'+esc(x.id)+'">'+esc(x.label)+'</a>'}).join('');
+
+/* hero flow */
+var fh='';
+C.hero.flow.forEach(function(s){fh+='<div class="step '+s.k+'"><span class="mono">'+esc(s.label)+'</span><p>'+esc(s.text)+'</p>'+(s.button?'<button class="btn ghost" style="margin-top:12px;padding:6px 12px;font-size:13px" type="button" data-go="'+esc(s.go||'')+'">'+esc(s.button)+'</button>':'')+'</div><span class="arrow">→</span>'});
+fh+='<div class="result"><b>'+esc(C.hero.result.title)+'</b><p class="muted" style="font-size:14px">'+esc(C.hero.result.text)+'</p></div>';
+$('flow').innerHTML=fh;
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){var t=$(b.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+
+/* chapter 1 */
+var I=C.imperatives;
+$('stats').innerHTML=I.stats.map(function(s){return '<div class="stat"><strong>'+esc(s.n)+'</strong><span>'+esc(s.text)+'</span></div>'}).join('');
+var gSel=0;
+function renderGoals(){
+  var l=$('goalList');l.innerHTML='';
+  I.goals.forEach(function(g,i){
+    var b=el('button','opt','<span class="n">0'+(i+1)+'</span><span class="t">'+esc(g.t)+'</span>');
+    b.setAttribute('aria-pressed',i===gSel);
+    b.onclick=function(){gSel=i;renderGoals()};
+    l.appendChild(b);
+  });
+  var g=I.goals[gSel],pl=I.panelLabels;
+  $('goalPanel').innerHTML='<h3>'+esc(g.t)+'</h3><div class="kv"><span class="mono">'+esc(pl.doing)+'</span><p>'+esc(g.what)+'</p></div><div class="kv quote"><span class="mono">'+esc(pl.objective)+'</span><p>'+esc(g.obj)+'</p></div><div class="kv"><span class="mono">'+esc(pl.opportunity)+'</span><p>'+esc(g.sf)+'</p></div><div>'+g.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>';
+}
+renderGoals();
+
+/* chapter 2 */
+var CP=C.capabilities,cSel=0;
+var pc={K:'--know',G:'--grow',S:'--scale'};
+$('legend').innerHTML=['K','G','S'].map(function(k){return '<span class="'+k+'"><i></i>'+esc(CP.pillarNames[k])+'</span>'}).join('');
+function renderCaps(){
+  var g=$('capGrid');g.innerHTML='';
+  CP.items.forEach(function(p,i){
+    var b=el('button','partner '+p.p,'<b>'+esc(p.n)+'</b><span>'+esc(p.k)+'</span>');
+    b.setAttribute('aria-pressed',i===cSel);
+    b.onclick=function(){cSel=i;renderCaps()};
+    g.appendChild(b);
+  });
+  var p=CP.items[cSel],L=CP.labels;
+  $('capPanel').innerHTML='<h3>'+esc(p.n)+'</h3><div class="kv"><span class="mono">'+esc(L.does)+'</span><p>'+esc(p.does)+'</p></div><div class="kv"><span class="mono">'+esc(L.opp)+'</span><p>'+esc(p.opp)+'</p></div><div class="kv quote"><span class="mono">'+esc(L.msg)+'</span><p>'+esc(p.msg)+'</p></div>';
+}
+renderCaps();
+
+/* chapter 3 */
+var J=C.journey,pi=0,si=0,seen={0:true};
+function renderJourney(){
+  var pb=$('personas');pb.innerHTML='';
+  J.personas.forEach(function(p,i){
+    var b=el('button','pbtn',esc(p.n));b.setAttribute('aria-pressed',i===pi);
+    b.onclick=function(){pi=i;renderJourney()};pb.appendChild(b);
+  });
+  $('signals').innerHTML='<span class="mono muted" style="margin-right:8px">'+esc(J.labels.signals)+'</span>'+J.personas[pi].signals.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('');
+  var st=$('stepper');st.innerHTML='';
+  J.stages.forEach(function(s,i){
+    var b=el('button','stg'+(seen[i]?' seen':''),'<span class="n">'+esc(J.labels.moment)+' '+(i+1)+'</span><b>'+esc(s.n)+'</b>');
+    b.setAttribute('role','tab');b.setAttribute('aria-selected',i===si);
+    b.onclick=function(){si=i;seen[i]=true;renderJourney()};st.appendChild(b);
+  });
+  var s=J.stages[si];
+  var h='<p class="jq">'+esc(s.q)+'</p><div class="lanes">'+s.lanes.map(function(l){
+    return '<div class="lane '+l[0]+'"><span class="mono">'+esc(l[1])+' · '+esc(J.laneNames[l[0]])+'</span><p>'+esc(l[2])+'</p></div>'}).join('')+'</div>';
+  h+='<div class="story"><span class="mono">'+esc(J.labels.story)+'</span><p>'+esc(J.personas[pi].stories[si]||'')+'</p></div>';
+  h+='<div class="nav2"><button class="btn ghost" id="prevS"'+(si===0?' disabled':'')+'>'+esc(J.labels.prev)+'</button><button class="btn" id="nextS"'+(si===J.stages.length-1?' disabled':'')+'>'+esc(J.labels.next)+'</button></div>';
+  $('jpanel').innerHTML=h;
+  $('prevS').onclick=function(){if(si>0){si--;seen[si]=true;renderJourney()}};
+  $('nextS').onclick=function(){if(si<J.stages.length-1){si++;seen[si]=true;renderJourney()}};
+}
+renderJourney();
+
+/* chapter 4: marketecture */
+var M=C.mkt,B=M.blocks,bSel='gradial',lensId='all';
+function blk(id,cls){var b=B[id];return '<button type="button" class="blk '+(cls||'')+' '+b.c+'" data-b="'+id+'"><b>'+esc(b.n)+'</b><span>'+esc(b.s)+'</span></button>'}
+function renderMkt(){
+  var Ly=M.layers,h='';
+  h+='<div class="banner"><b>'+esc(M.banner.t)+'</b><span>'+esc(M.banner.s)+'</span></div>';
+  h+='<div class="mlayer" data-l="intel"><span class="mono">'+esc(Ly.intel)+'</span><div class="mrow">'+blk('listen')+blk('palmata')+blk('mi')+'</div></div>';
+  h+='<div class="mlayer gradial" data-l="orch"><span class="mono">'+esc(Ly.orch)+'</span>'+blk('gradial')+'</div>';
+  h+='<div class="mlayer" data-l="engage"><span class="mono">'+esc(Ly.engage)+'</span><div class="mrow3"><span class="glabel lm">'+esc(Ly.groupMkt)+'</span><span class="glabel ls">'+esc(Ly.groupSales)+'</span><span class="glabel lv">'+esc(Ly.groupService)+'</span>'+blk('mc','b-mc')+blk('pers','b-pers')+blk('cf','b-cf')+blk('qual','b-qual')+blk('drive','b-drive drive')+blk('cec','b-cec cec')+'</div></div>';
+  h+='<div class="conn" aria-hidden="true"><i></i><i></i><i></i></div>';
+  h+='<div class="mlayer d360" data-l="data"><span class="mono">'+esc(Ly.data)+'</span>'+blk('d360')+'</div>';
+  h+='<div class="mlayer" data-l="foundation"><span class="mono">'+esc(Ly.foundation)+'</span><div class="mrow">'+blk('dbx')+blk('ht')+'</div></div>';
+  h+='<div class="strip"><b>'+esc(M.strip.t)+'</b> · '+esc(M.strip.s)+'</div><p class="mnote">'+esc(M.note)+'</p>';
+  $('mkt').innerHTML=h;
+  var lens=null;M.lenses.forEach(function(x){if(x.id===lensId)lens=x});
+  [].forEach.call($('mkt').querySelectorAll('.blk'),function(b){
+    var id=b.getAttribute('data-b');
+    b.setAttribute('aria-pressed',id===bSel);
+    if(lens&&lens.lit){if(lens.lit.indexOf(id)>-1)b.classList.add('lit');else b.classList.add('dim')}
+    b.onclick=function(){bSel=id;renderMkt();renderBlk()};
+  });
+  var lb=$('lens');lb.innerHTML='<span class="mono">'+esc(M.lensLabel)+'</span>';
+  M.lenses.forEach(function(x){var b=el('button','pbtn',esc(x.label));b.setAttribute('aria-pressed',x.id===lensId);b.onclick=function(){lensId=x.id;renderMkt()};lb.appendChild(b)});
+  var lp=$('lensPanel');
+  if(lens&&lens.lit){lp.hidden=false;lp.innerHTML='<b style="font-family:var(--font-display);font-size:1.15rem">'+esc(lens.title)+'</b><ul>'+lens.items.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'}else{lp.hidden=true;lp.innerHTML=''}
+}
+function renderBlk(){
+  var b=B[bSel],L=M.panelLabels;
+  $('blkPanel').innerHTML='<span class="mono muted">'+esc(b.layer)+'</span><h3>'+esc(b.n)+'</h3><p>'+esc(b.role)+'</p><div class="owns"><div class="kv"><span class="mono">'+esc(L.owns)+'</span><p>'+esc(b.owns)+'</p></div><div class="kv"><span class="mono">'+esc(L.not)+'</span><p>'+esc(b.not)+'</p></div></div>';
+}
+renderMkt();renderBlk();
+var cOpen=0;
+function renderComp(){
+  var u=$('compList');u.innerHTML='';
+  M.comp.forEach(function(x,i){
+    var box=el('div','ucb');
+    var b=el('button',null,'<b>'+(i+1)+'. '+esc(x.t)+'</b><span class="plus">'+(i===cOpen?'−':'+')+'</span>');
+    b.setAttribute('aria-expanded',i===cOpen);
+    b.onclick=function(){cOpen=(cOpen===i?-1:i);renderComp()};
+    box.appendChild(b);
+    if(i===cOpen)box.appendChild(el('div','body','<p style="font-size:14px">'+esc(x.b)+'</p><div class="impact"><b>Benefit:</b> '+esc(x.v)+'</div>'));
+    u.appendChild(box);
+  });
+}
+renderComp();
+
+/* chapter 5 */
+var D=C.dc,dSel=0;
+function renderDc(){
+  var t=$('dcTabs');t.innerHTML='';
+  D.tabs.forEach(function(x,i){var b=el('button','pbtn',esc(x.n));b.setAttribute('role','tab');b.setAttribute('aria-pressed',i===dSel);b.onclick=function(){dSel=i;renderDc()};t.appendChild(b)});
+  var x=D.tabs[dSel],L=D.labels;
+  $('dcPanel').innerHTML='<h3>'+esc(x.head)+'</h3><div class="kv"><span class="mono">'+esc(L.example)+'</span><ol class="seq">'+x.steps.map(function(s){return '<li><span>'+esc(s)+'</span></li>'}).join('')+'</ol></div><div class="kv"><span class="mono">'+esc(L.benefits)+'</span><ul class="benefits">'+x.benefits.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div><div class="kv quote"><span class="mono">'+esc(L.position)+'</span><p>'+esc(x.pos)+'</p></div>';
+}
+renderDc();
+
+/* chapter 6 */
+var UC=C.usecases.items,openUc=0;
+function renderUc(){
+  var u=$('ucList');u.innerHTML='';
+  UC.forEach(function(x,i){
+    var box=el('div','ucb');
+    var b=el('button',null,'<b>'+esc(x.t)+'<span class="sub">'+esc(x.sub)+'</span></b><span class="plus">'+(i===openUc?'−':'+')+'</span>');
+    b.setAttribute('aria-expanded',i===openUc);
+    b.onclick=function(){openUc=(openUc===i?-1:i);renderUc()};
+    box.appendChild(b);
+    if(i===openUc){
+      box.appendChild(el('div','body','<div class="contrib">'+x.c.map(function(c){return '<div class="'+c[0]+'"><span class="mono">'+esc(c[1])+'</span>'+esc(c[2])+'</div>'}).join('')+'</div><div class="impact"><b>'+esc(C.usecases.impactLabel)+'</b> '+esc(x.impact)+'</div>'));
+    }
+    u.appendChild(box);
+  });
+}
+renderUc();
+
+/* chapter 7 */
+var O=C.outcomes,K=O.kpis,PK=O.pick,picked=[];
+function renderKpis(){
+  var g=$('kpiGrid');g.innerHTML='';
+  K.forEach(function(k,i){
+    var on=picked.indexOf(i)>-1;
+    var b=el('button','kpi','<b>'+esc(k.t)+'</b><p>'+esc(k.m)+'</p><div class="dots">'+k.e.map(function(x){return '<span class="dot '+x+'" title="'+esc(J.laneNames[x])+'"></span>'}).join('')+'<span class="muted" style="font-size:12px;margin-left:4px">'+k.e.map(function(x){return esc(J.laneNames[x])}).join(' · ')+'</span></div>');
+    b.setAttribute('aria-pressed',on);
+    b.onclick=function(){
+      var j=picked.indexOf(i);
+      if(j>-1)picked.splice(j,1);else{if(picked.length>=3)picked.shift();picked.push(i)}
+      renderKpis();
+    };
+    g.appendChild(b);
+  });
+  var p=$('pick'),sup='<p class="muted" style="font-size:13px"><span class="mono">'+esc(O.supportLabel)+'</span> · '+O.supporting.map(esc).join(' · ')+'</p>';
+  if(!picked.length){p.innerHTML='<span class="mono">'+esc(PK.label)+'</span><h3>'+esc(PK.emptyTitle)+'</h3><p class="muted">'+esc(PK.emptyText)+'</p>'+sup;return}
+  var set=[];picked.forEach(function(i){K[i].uc.forEach(function(u){if(set.indexOf(u)<0)set.push(u)})});
+  p.innerHTML='<span class="mono">'+esc(PK.label)+'</span><h3>'+esc(set.length>1?PK.titleMany:PK.titleOne)+'</h3><ul>'+set.map(function(u){return '<li><b>'+esc(UC[u].t)+'</b>: '+esc(UC[u].sub.toLowerCase())+'</li>'}).join('')+'</ul><p class="muted" style="font-size:14px">'+esc(PK.chosen)+' '+picked.map(function(i){return esc(K[i].t)}).join(', ')+'.</p>'+sup;
+}
+renderKpis();
+})();
+</script>
+</body></html>
